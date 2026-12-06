@@ -9,6 +9,23 @@ Hai phần được đối soát chéo bằng script tự động: **68 chỉ s�
 
 ---
 
+## Thành viên Nhóm 5 & Hồ sơ Nộp Chính thức
+
+| STT | Họ và tên | Vai trò & Phần việc chính |
+|---:|---|---|
+| 1 | **Nguyễn Thu Hương** *(Trưởng nhóm)* | Kiến trúc 5 tầng DA301, Điều phối 4 Chốt kiểm tra HITL (`run_pipeline.py`, `page.tsx`), Test 8 & Tổng hợp F-C-A-I |
+| 2 | **La Thị Ngọc Anh** | Kỹ thuật Dữ liệu – Skill 1 (`data_prep.py`, `dataPrep.ts`), Đối soát làm sạch/nối bảng & Test 1, 2, 3, 5 |
+| 3 | **Nguyễn Phương Linh** | Phân tích Khám phá – Skill 2 (`eda_analysis.py`, Tab 2), Tương quan Spearman, Ngoại lai IQR, 4 Biểu đồ & Test 4 |
+| 4 | **Đào Thị Ánh Tuyết** | Động cơ KPI & Chẩn đoán 5 chiều – Skill 3 (`kpi_engine.py`), Skill 4 (`diagnostic.py`), Kiểm định 2 Giả thuyết & Test 6 |
+| 5 | **Vũ Anh Thư** | Kiểm thử Độc lập 8 Test Cases (`run_all_tests.py`, `verify_kpi_independent.py`), Replay Idempotent (Test 7) & Triển khai Vercel |
+
+### Hồ sơ Báo cáo & Thuyết trình đầy đủ trong `docs/`:
+- [`docs/01_THIET_KE_KIEN_TRUC_VA_4_SKILLS.md`](docs/01_THIET_KE_KIEN_TRUC_VA_4_SKILLS.md): Thiết kế kiến trúc 5 tầng, 4 Chốt GO/STOP/HITL, đặc tả 4 Skills & Bảng phân việc Nhóm 5 (Task 1).
+- [`docs/02_BAO_CAO_PHAN_TICH_CHINH_THUC_DE_08.md`](docs/02_BAO_CAO_PHAN_TICH_CHINH_THUC_DE_08.md): Báo cáo phân tích chính thức đầy đủ Task 2 → Task 5, giải thích chỉ số, 8 Test Cases, 3 Insight F-C-A-I & 2 Hành động đề xuất.
+- [`docs/03_NOI_DUNG_SLIDE_VA_KICH_BAN_DEMO_VAN_DAP.md`](docs/03_NOI_DUNG_SLIDE_VA_KICH_BAN_DEMO_VAN_DAP.md): Nội dung chi tiết 12 Slide thuyết trình, kịch bản Demo URL Vercel 6 phút & bộ câu hỏi vấn đáp cá nhân cho 5 thành viên.
+
+---
+
 ## 1. Kết quả chính (bộ dữ liệu Đề 08)
 
 | Hạng mục | Kết quả |
@@ -30,6 +47,7 @@ Hai phần được đối soát chéo bằng script tự động: **68 chỉ s�
 ```text
 .
 ├── Du_lieu/De_08/                 # 12 tệp dữ liệu gốc (READ-ONLY, khớp SHA-256 trong manifest.json)
+├── docs/                          # Hồ sơ Thiết kế Kiến trúc (Task 1), Báo cáo Chính thức, Slide & Vấn đáp Nhóm 5
 ├── skills/
 │   ├── __init__.py                # Định vị thư mục dữ liệu gốc
 │   ├── data_prep.py               # Skill 1: chuẩn hóa, khử trùng, cách ly, IQR, nối danh mục/events, replay
