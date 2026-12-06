@@ -1,0 +1,203 @@
+{
+  "dataset": "De_08 - Trung tam dao tao Hoc Mo",
+  "financial_formula_verification": {
+    "rounding_mode": "decimal.Decimal ROUND_HALF_UP to integer VND",
+    "completed_count": 39754,
+    "cancelled_returned_zero_verified": true,
+    "total_revenue_r_vnd": "465720850973",
+    "total_cost_c_vnd": "260414803480",
+    "total_gross_profit_g_vnd": "205306047493"
+  },
+  "completed_revenue_descriptive_stats": {
+    "variable": "r (doanh thu ghi nhận mỗi giao dịch COMPLETED, VNĐ)",
+    "std_convention": "sample_std_ddof_1",
+    "ddof": 1,
+    "count": 39754,
+    "sum_vnd": "465720850973",
+    "mean_vnd": "11715068.95",
+    "median_vnd": "10094700.00",
+    "std_vnd": "16726674.96",
+    "min_vnd": "1507650",
+    "max_vnd": "721505400",
+    "P25_vnd": "5571750.00",
+    "P75_vnd": "15170800.00",
+    "IQR_vnd": "9599050.00",
+    "skewness": "23.2880",
+    "CV": "1.4278",
+    "CV_pct": "142.78"
+  },
+  "discount_vs_attendance_correlation": {
+    "scope": "COMPLETED transactions with non-null discount_rate and attendance_pct",
+    "n_valid_pairs": 39754,
+    "pearson": {
+      "r": 0.00711,
+      "p_value": 0.1562888301259242,
+      "p_value_formatted": "1.562888e-01"
+    },
+    "spearman": {
+      "rho": 0.006832,
+      "p_value": 0.17312170978042601,
+      "p_value_formatted": "1.731217e-01"
+    },
+    "distribution_diagnostics": {
+      "discount_rate_skewness": 1.0317,
+      "discount_rate_normaltest_p": 0.0,
+      "discount_rate_unique_tiers": [
+        0.0,
+        0.03,
+        0.05,
+        0.08,
+        0.1,
+        0.15,
+        0.16,
+        0.19,
+        0.21,
+        0.24,
+        0.26,
+        0.31
+      ],
+      "attendance_pct_skewness": -0.0018,
+      "attendance_pct_normaltest_p": 0.0
+    },
+    "recommended_metric": "Spearman",
+    "recommendation_rationale": "Đề xuất chọn hệ số tương quan hạng Spearman (rho = 0.006832, p = 1.7312e-01) làm thước đo chính (kèm đối chiếu Pearson r = 0.007110, p = 1.5629e-01) vì: (1) discount_rate không tuân theo phân phối chuẩn (D'Agostino-Pearson p = 0.0000e+00, skewness = 1.0317) mà phân bố rời rạc theo 12 bậc chính sách ưu đãi ([0.0, 0.03, 0.05, 0.08, 0.1, 0.15, 0.16, 0.19, 0.21, 0.24, 0.26, 0.31]) với đuôi phải kéo dài ở nhóm ưu đãi cao (0.20–0.35); (2) attendance_pct cũng lệch khỏi phân phối chuẩn (p = 0.0000e+00, skewness = -0.0018); (3) Spearman đánh giá mối quan hệ đơn điệu bền vững trước các bậc rời rạc và điểm cực trị."
+  },
+  "top_10_valid_outliers": [
+    {
+      "rank": 1,
+      "record_id": "D08-047932",
+      "campus_id": "U028",
+      "course_id": "P021",
+      "category": "LANGUAGE",
+      "channel": "DIRECT",
+      "quantity": 210,
+      "unit_price": "3542000",
+      "r": "721505400",
+      "attendance_pct": "36",
+      "outlier_flags": "OUTLIER_QUANTITY_IQR;OUTLIER_REVENUE_IQR"
+    },
+    {
+      "rank": 2,
+      "record_id": "D08-007294",
+      "campus_id": "U009",
+      "course_id": "P051",
+      "category": "DESIGN",
+      "channel": "DIRECT",
+      "quantity": 150,
+      "unit_price": "4784000",
+      "r": "681720000",
+      "attendance_pct": "30",
+      "outlier_flags": "OUTLIER_QUANTITY_IQR;OUTLIER_REVENUE_IQR"
+    },
+    {
+      "rank": 3,
+      "record_id": "D08-044806",
+      "campus_id": "U008",
+      "course_id": "P033",
+      "category": "LANGUAGE",
+      "channel": "DIRECT",
+      "quantity": 150,
+      "unit_price": "4784000",
+      "r": "660192000",
+      "attendance_pct": "73",
+      "outlier_flags": "OUTLIER_QUANTITY_IQR;OUTLIER_REVENUE_IQR"
+    },
+    {
+      "rank": 4,
+      "record_id": "D08-027092",
+      "campus_id": "U029",
+      "course_id": "P107",
+      "category": "DESIGN",
+      "channel": "DIRECT",
+      "quantity": 120,
+      "unit_price": "5612000",
+      "r": "639768000",
+      "attendance_pct": "50",
+      "outlier_flags": "OUTLIER_QUANTITY_IQR;OUTLIER_REVENUE_IQR"
+    },
+    {
+      "rank": 5,
+      "record_id": "D08-019277",
+      "campus_id": "U026",
+      "course_id": "P067",
+      "category": "DESIGN",
+      "channel": "WEBSITE",
+      "quantity": 150,
+      "unit_price": "4153800",
+      "r": "623070000",
+      "attendance_pct": "91",
+      "outlier_flags": "OUTLIER_QUANTITY_IQR;OUTLIER_REVENUE_IQR"
+    },
+    {
+      "rank": 6,
+      "record_id": "D08-037512",
+      "campus_id": "U004",
+      "course_id": "P053",
+      "category": "LANGUAGE",
+      "channel": "PARTNER",
+      "quantity": 120,
+      "unit_price": "5331400",
+      "r": "620574960",
+      "attendance_pct": "45",
+      "outlier_flags": "OUTLIER_QUANTITY_IQR;OUTLIER_REVENUE_IQR"
+    },
+    {
+      "rank": 7,
+      "record_id": "D08-001042",
+      "campus_id": "U006",
+      "course_id": "P095",
+      "category": "DESIGN",
+      "channel": "PARTNER",
+      "quantity": 150,
+      "unit_price": "4370000",
+      "r": "603060000",
+      "attendance_pct": "92",
+      "outlier_flags": "OUTLIER_QUANTITY_IQR;OUTLIER_REVENUE_IQR"
+    },
+    {
+      "rank": 8,
+      "record_id": "D08-039596",
+      "campus_id": "U013",
+      "course_id": "P076",
+      "category": "BUSINESS",
+      "channel": "WEBSITE",
+      "quantity": 150,
+      "unit_price": "3956000",
+      "r": "545928000",
+      "attendance_pct": "32",
+      "outlier_flags": "OUTLIER_QUANTITY_IQR;OUTLIER_REVENUE_IQR"
+    },
+    {
+      "rank": 9,
+      "record_id": "D08-030739",
+      "campus_id": "U010",
+      "course_id": "P040",
+      "category": "BUSINESS",
+      "channel": "WEBSITE",
+      "quantity": 150,
+      "unit_price": "3956000",
+      "r": "534060000",
+      "attendance_pct": "42",
+      "outlier_flags": "OUTLIER_QUANTITY_IQR;OUTLIER_REVENUE_IQR"
+    },
+    {
+      "rank": 10,
+      "record_id": "D08-009378",
+      "campus_id": "U024",
+      "course_id": "P078",
+      "category": "OFFICE",
+      "channel": "PARTNER",
+      "quantity": 120,
+      "unit_price": "4784000",
+      "r": "516672000",
+      "attendance_pct": "45",
+      "outlier_flags": "OUTLIER_QUANTITY_IQR;OUTLIER_REVENUE_IQR"
+    }
+  ],
+  "charts_generated": [
+    "outputs\\charts\\01_revenue_distribution.png",
+    "outputs\\charts\\02_monthly_revenue_trend.png",
+    "outputs\\charts\\03_channel_category_comparison.png",
+    "outputs\\charts\\04_discount_vs_attendance.png"
+  ]
+}

@@ -1,0 +1,41 @@
+# ---- Node / Next.js ----
+node_modules/
+**/node_modules/
+.next/
+web-agent/.next/
+web-agent/out/
+web-agent/.vercel/
+*.tsbuildinfo
+web-agent/*.tsbuildinfo
+web-agent/next-env.d.ts
+
+# ---- Môi trường ảo Python ----
+.venv/
+venv/
+.pytest_cache/
+
+# ---- Thư mục giải nén trùng bản cục bộ (đã chuẩn hóa sang Du_lieu/De_08/) ----
+DA301-Giữa môn-De_08-FILE DỮ LIỆU/
+
+# ---- BẢO TOÀN ĐẦY ĐỦ DỮ LIỆU GỐC, MÃ NGUỒN & KẾT QUẢ ----
+!Du_lieu/
+!Du_lieu/De_08/
+!Du_lieu/De_08/**
+!outputs/
+!outputs/**
+!skills/
+!skills/**
+!tests/
+!tests/**
+!web-agent/public/data/
+!web-agent/public/data/**
+
+# ---- Bytecode Python & Tệp rác Hệ điều hành / IDE (luôn loại trừ ở mọi cấp) ----
+__pycache__/
+**/__pycache__/
+*.py[cod]
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/

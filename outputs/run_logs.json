@@ -1,0 +1,80 @@
+{
+  "dataset": "De_08 - Trung tam dao tao Hoc Mo",
+  "consecutive_runs_count": 2,
+  "deterministic_reproducibility_verified": true,
+  "all_deterministic_files_byte_identical": true,
+  "runs": [
+    {
+      "run_number": 1,
+      "started_at_utc": "2026-12-04T08:45:05.260425+00:00",
+      "finished_at_utc": "2026-12-04T08:45:27.720536+00:00",
+      "total_duration_sec": 22.46,
+      "step_timings_sec": {
+        "skill_1_data_prep_sec": 6.9559,
+        "skill_2_eda_analysis_sec": 8.2353,
+        "skill_3_kpi_engine_sec": 3.6242,
+        "skill_4_diagnostic_sec": 3.6445
+      },
+      "key_metrics_snapshot": {
+        "raw_rows": 48480,
+        "clean_rows": 45120,
+        "quarantine_rows": 2880,
+        "duplicate_rows": 480,
+        "completed_count": 39754,
+        "total_revenue_vnd": "465720850973",
+        "total_gross_profit_vnd": "205306047493",
+        "target_achievement_pct": "96.43",
+        "mean_attendance_pct": "62.57",
+        "q3_to_q4_delta_revenue_vnd": "2316746530",
+        "charts_count": 4
+      },
+      "deterministic_output_sha256": {
+        "clean.csv": "a7b7fd41fbb39ca68ea773135e76023dbf4de7a2e2240cd841f62ee717dbbcdb",
+        "duplicates.csv": "e36012e9db3eeb47af886f57b5070eee4a1bd33680bb4b60eb6934045c8d6bad",
+        "quarantine.csv": "70d9862700a4a46f4c0dd5249a83631a1e08f2e6ad17f07ca5e94ad5d59086c8",
+        "quality_report.json": "6fd9b20afc34a4a727894acdc75eae169486474741c24cf0adf2a0f97e5c8479",
+        "eda_summary.json": "0085cebeed018c298b515cd5689cda34f2d1132e0ed21e37654a30a0727b6d7d",
+        "top10_outliers.csv": "7464eac114c0a62a15ed3ac33d0392de7756f85e1d28cf626d886765e86aaf10",
+        "kpi_summary.json": "faa87967f7690724af09794785feb6e9d20422d4eaa014c425c3f4ef9fba946d",
+        "kpi_monthly_campus.csv": "2f313cb6deff95c047272981657480b19b06f8987061006b2497abc65ec4f3ff",
+        "diagnostic_report.json": "dbeca9648507c2e58482c31412121f3512755d648686e2488228c09668d710cf"
+      }
+    },
+    {
+      "run_number": 2,
+      "started_at_utc": "2026-12-04T08:45:27.940954+00:00",
+      "finished_at_utc": "2026-12-04T08:45:44.748409+00:00",
+      "total_duration_sec": 16.8131,
+      "step_timings_sec": {
+        "skill_1_data_prep_sec": 6.1302,
+        "skill_2_eda_analysis_sec": 7.4215,
+        "skill_3_kpi_engine_sec": 1.6711,
+        "skill_4_diagnostic_sec": 1.5904
+      },
+      "key_metrics_snapshot": {
+        "raw_rows": 48480,
+        "clean_rows": 45120,
+        "quarantine_rows": 2880,
+        "duplicate_rows": 480,
+        "completed_count": 39754,
+        "total_revenue_vnd": "465720850973",
+        "total_gross_profit_vnd": "205306047493",
+        "target_achievement_pct": "96.43",
+        "mean_attendance_pct": "62.57",
+        "q3_to_q4_delta_revenue_vnd": "2316746530",
+        "charts_count": 4
+      },
+      "deterministic_output_sha256": {
+        "clean.csv": "a7b7fd41fbb39ca68ea773135e76023dbf4de7a2e2240cd841f62ee717dbbcdb",
+        "duplicates.csv": "e36012e9db3eeb47af886f57b5070eee4a1bd33680bb4b60eb6934045c8d6bad",
+        "quarantine.csv": "70d9862700a4a46f4c0dd5249a83631a1e08f2e6ad17f07ca5e94ad5d59086c8",
+        "quality_report.json": "6fd9b20afc34a4a727894acdc75eae169486474741c24cf0adf2a0f97e5c8479",
+        "eda_summary.json": "0085cebeed018c298b515cd5689cda34f2d1132e0ed21e37654a30a0727b6d7d",
+        "top10_outliers.csv": "7464eac114c0a62a15ed3ac33d0392de7756f85e1d28cf626d886765e86aaf10",
+        "kpi_summary.json": "faa87967f7690724af09794785feb6e9d20422d4eaa014c425c3f4ef9fba946d",
+        "kpi_monthly_campus.csv": "2f313cb6deff95c047272981657480b19b06f8987061006b2497abc65ec4f3ff",
+        "diagnostic_report.json": "dbeca9648507c2e58482c31412121f3512755d648686e2488228c09668d710cf"
+      }
+    }
+  ]
+}

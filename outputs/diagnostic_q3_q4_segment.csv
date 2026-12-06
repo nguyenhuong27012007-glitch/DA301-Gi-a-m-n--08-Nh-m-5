@@ -1,0 +1,4 @@
+dimension,group_key,q3_total_records,q4_total_records,q3_completed_count,q4_completed_count,q3_revenue_vnd,q4_revenue_vnd,delta_revenue_vnd,pct_change,pct_change_percent,share_of_total_delta_pct,q3_gross_profit_vnd,q4_gross_profit_vnd,delta_gross_profit_vnd,q3_mean_discount_rate,q4_mean_discount_rate,q3_mean_attendance_pct,q4_mean_attendance_pct
+segment,REGULAR,3814,3876,3397,3306,39037766048,40747285875,1709519827,0.043791,4.38,73.79,17680368548,16698352935,-982015613,0.0689,0.1181,62.30,61.98
+segment,PRIORITY,3698,3808,3308,3256,38032142108,39342054208,1309912100,0.034442,3.44,56.54,17173668428,15964674808,-1208993620,0.0673,0.1172,62.85,62.80
+segment,NEW,3790,3769,3413,3227,40218490184,39515804787,-702685397,-0.017472,-1.75,-30.33,18171814424,16000291067,-2171523357,0.0686,0.1207,62.43,63.11

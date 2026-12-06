@@ -1,0 +1,6 @@
+# Thư viện Python cho pipeline phân tích Đề 08 (skills/ + tests/ + run_pipeline.py)
+# Các module còn lại (csv, decimal, json, hashlib, tempfile, ...) thuộc thư viện chuẩn Python 3.12.
+# tests/verify_kpi_independent.py chỉ dùng thư viện chuẩn, không cần gói nào bên dưới.
+numpy==2.5.3
+scipy==1.18.1
+matplotlib==3.11.2

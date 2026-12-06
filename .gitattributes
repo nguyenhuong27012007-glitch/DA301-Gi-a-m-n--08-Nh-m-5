@@ -1,0 +1,4 @@
+# Bảo toàn nguyên vẹn từng byte & mã băm SHA-256 (manifest.json) của dữ liệu gốc trên mọi hệ điều hành
+Du_lieu/De_08/** -text
+web-agent/public/data/** -text
+outputs/charts/*.png binary

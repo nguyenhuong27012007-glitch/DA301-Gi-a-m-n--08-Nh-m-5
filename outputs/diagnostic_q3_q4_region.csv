@@ -1,0 +1,4 @@
+dimension,group_key,q3_total_records,q4_total_records,q3_completed_count,q4_completed_count,q3_revenue_vnd,q4_revenue_vnd,delta_revenue_vnd,pct_change,pct_change_percent,share_of_total_delta_pct,q3_gross_profit_vnd,q4_gross_profit_vnd,delta_gross_profit_vnd,q3_mean_discount_rate,q4_mean_discount_rate,q3_mean_attendance_pct,q4_mean_attendance_pct
+region,NAM,3830,3810,3418,3254,37982332319,40952998059,2970665740,0.078212,7.82,128.23,17189452799,15611101259,-1578351540,0.0684,0.1160,62.25,62.35
+region,BAC,3739,3835,3366,3264,39340279758,39888059787,547780029,0.013924,1.39,23.64,17787695058,16664348907,-1123346151,0.0681,0.1203,62.58,63.11
+region,TRUNG,3733,3808,3334,3271,39965786263,38764087024,-1201699239,-0.030068,-3.01,-51.87,18048703543,16387868644,-1660834899,0.0683,0.1198,62.76,62.41

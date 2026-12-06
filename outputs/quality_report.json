@@ -1,0 +1,90 @@
+{
+  "dataset": "De_08 - Trung tam dao tao Hoc Mo",
+  "source_files": {
+    "source_A.csv": 24000,
+    "source_B.csv": 24480
+  },
+  "reconciliation": {
+    "raw_rows": 48480,
+    "clean_rows": 45120,
+    "quarantine_rows": 2880,
+    "duplicate_rows": 480,
+    "reconciled": true,
+    "equation": "48480 == 45120 + 2880 + 480"
+  },
+  "conflict_check": {
+    "conflict_halt_required": false,
+    "conflicting_record_ids_count": 0,
+    "conflicting_record_ids": []
+  },
+  "normalization_summary": {
+    "trimmed_code_fields": 480,
+    "uppercased_code_fields": 960,
+    "comma_stripped_numbers": 480,
+    "converted_dmy_dates": 480
+  },
+  "quarantine_breakdown": {
+    "total_quarantined_rows_counted_once": 2880,
+    "multi_reason_rows_count": 0,
+    "by_reason_code": {
+      "INVALID_FK_COURSE_ID": 480,
+      "INVALID_RECORD_DATE": 480,
+      "INVALID_UNIT_PRICE_NUMBER": 480,
+      "MISSING_CAMPUS_ID": 480,
+      "NON_POSITIVE_QUANTITY": 480,
+      "OUT_OF_RANGE_DISCOUNT_RATE": 480
+    }
+  },
+  "clean_status_distribution": {
+    "CANCELLED": 3127,
+    "COMPLETED": 39754,
+    "RETURNED": 2239
+  },
+  "catalog_uniqueness_checks": {
+    "units_unique_keys": 30,
+    "items_unique_keys": 120,
+    "parties_unique_keys": 6000,
+    "events_unique_event_ids": 71824,
+    "events_distinct_record_ids": 35897,
+    "all_catalog_keys_unique": true
+  },
+  "join_integrity_checks": {
+    "rows_before_join": 45120,
+    "rows_after_join": 45120,
+    "row_count_unchanged": true,
+    "revenue_before_join_vnd": "465720850973",
+    "revenue_after_join_vnd": "465720850973",
+    "revenue_unchanged": true,
+    "clean_records_with_events": 33708,
+    "clean_records_without_events_na_score": 11412,
+    "quarantined_records_having_events_not_resurrected": 2189
+  },
+  "outlier_iqr_summary": {
+    "policy": "FLAG_ONLY_DO_NOT_DELETE",
+    "quantity_all_clean": {
+      "q1": "2",
+      "q3": "4",
+      "iqr": "2",
+      "lower_fence": "-1",
+      "upper_fence": "7",
+      "flagged_rows": 87
+    },
+    "unit_price_all_clean": {
+      "q1": "2971600",
+      "q3": "4784000",
+      "iqr": "1812400",
+      "lower_fence": "253000",
+      "upper_fence": "7502600",
+      "flagged_rows": 0
+    },
+    "revenue_completed": {
+      "q1": "5571750",
+      "q3": "15170800",
+      "iqr": "9599050",
+      "lower_fence": "-8826825",
+      "upper_fence": "29569375",
+      "flagged_rows": 248
+    },
+    "total_flagged_clean_rows": 257
+  }
+}
