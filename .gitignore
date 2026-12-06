@@ -14,8 +14,13 @@ web-agent/next-env.d.ts
 venv/
 .pytest_cache/
 
-# ---- Thư mục giải nén trùng bản cục bộ (đã chuẩn hóa sang Du_lieu/De_08/) ----
+# ---- Thư mục giải nén trùng bản cục bộ & tài liệu/script nội bộ ----
 DA301-Giữa môn-De_08-FILE DỮ LIỆU/
+sản phẩm cần nộp/
+scripts/
+docs/02_BAO_CAO_PHAN_TICH_CHINH_THUC_DE_08.md
+docs/03_NOI_DUNG_SLIDE_VA_KICH_BAN_DEMO_VAN_DAP.md
+~$*
 
 # ---- BẢO TOÀN ĐẦY ĐỦ DỮ LIỆU GỐC, MÃ NGUỒN & KẾT QUẢ ----
 !Du_lieu/
