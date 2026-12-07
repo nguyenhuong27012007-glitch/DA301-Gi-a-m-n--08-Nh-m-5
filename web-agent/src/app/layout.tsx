@@ -1,5 +1,19 @@
 import type { Metadata } from "next";
+import { Be_Vietnam_Pro, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
+
+const sansFont = Be_Vietnam_Pro({
+  subsets: ["latin", "vietnamese"],
+  weight: ["400", "500", "600", "700", "800"],
+  display: "swap",
+});
+
+const monoFont = JetBrains_Mono({
+  subsets: ["latin", "vietnamese"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-mono",
+  display: "swap",
+});
 
 export const metadata: Metadata = {
   title: "DA301 Web Analytics Agent – Đề 08 Trung Tâm Đào Tạo Học Mở",
@@ -14,7 +28,9 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="vi">
-      <body className="min-h-screen bg-slate-50 text-slate-900">{children}</body>
+      <body className={`${sansFont.className} ${monoFont.variable} min-h-screen text-slate-800`}>
+        {children}
+      </body>
     </html>
   );
 }

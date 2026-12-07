@@ -499,23 +499,30 @@ export default function WebAnalyticsAgentPage() {
   return (
     <div className="min-h-screen pb-16">
       {/* Top Executive Header */}
-      <header className="border-b border-slate-800 bg-gradient-to-r from-slate-900 via-blue-950 to-indigo-950 text-white shadow-md">
-        <div className="mx-auto max-w-7xl px-4 py-5 sm:px-6 lg:px-8">
-          <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
+      <header className="relative overflow-hidden border-b border-sky-900/40 bg-gradient-to-r from-[#0B1F3A] via-[#0F3460] to-[#0369A1] text-white shadow-lg shadow-slate-900/10">
+        <div
+          className="pointer-events-none absolute inset-0 opacity-20"
+          style={{
+            backgroundImage:
+              "radial-gradient(circle at 18% 20%, rgba(56, 189, 248, 0.45), transparent 42%), radial-gradient(circle at 88% 80%, rgba(14, 165, 233, 0.35), transparent 45%)",
+          }}
+        />
+        <div className="relative mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
+          <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
             <div>
-              <div className="inline-flex items-center gap-2 rounded-full bg-blue-500/20 px-3 py-1 text-xs font-semibold text-blue-200 ring-1 ring-blue-400/30">
-                <Cpu className="h-3.5 w-3.5" />
+              <div className="inline-flex items-center gap-2 rounded-full bg-sky-400/15 px-3.5 py-1 text-xs font-semibold text-sky-200 ring-1 ring-sky-300/30 backdrop-blur-sm">
+                <Cpu className="h-3.5 w-3.5 text-sky-300" />
                 Kiến trúc 5 Tầng DA301 • 100% Deterministic In-Browser (PapaParse + decimal.js ROUND_HALF_UP)
               </div>
-              <h1 className="mt-2 text-2xl font-extrabold tracking-tight sm:text-3xl">
+              <h1 className="mt-2.5 text-2xl font-extrabold tracking-tight text-white sm:text-3xl">
                 Data Analytics Agent – Đề 08: Trung Tâm Đào Tạo Học Mở
               </h1>
-              <p className="mt-1 text-xs text-slate-300 sm:text-sm">
+              <p className="mt-1.5 text-xs text-sky-100/85 sm:text-sm">
                 Không dùng LLM tính số • Bảo toàn Read-Only dữ liệu gốc • Kiểm soát Human-in-the-loop tại Chốt 2 • Đối soát khớp 100% với lõi Python
               </p>
             </div>
 
-            <div className="grid shrink-0 grid-cols-2 gap-1.5 text-center text-[11px] sm:grid-cols-5">
+            <div className="grid shrink-0 grid-cols-2 gap-2 text-center text-[11px] sm:grid-cols-5">
               {[
                 { t: "Tầng 1", d: "Tiếp nhận dữ liệu (Read-Only)" },
                 { t: "Tầng 2", d: "Điều phối (Orchestrator)" },
@@ -525,9 +532,9 @@ export default function WebAnalyticsAgentPage() {
               ].map((layer) => (
                 <div
                   key={layer.t}
-                  className="rounded-lg bg-white/10 px-2.5 py-2 leading-tight backdrop-blur-sm ring-1 ring-white/15 lg:max-w-[132px]"
+                  className="rounded-xl bg-white/[0.09] px-3 py-2.5 leading-tight backdrop-blur-md ring-1 ring-white/20 transition hover:bg-white/[0.14] lg:max-w-[136px]"
                 >
-                  <div className="font-bold text-blue-300">{layer.t}</div>
+                  <div className="font-bold tracking-wide text-sky-200">{layer.t}</div>
                   <div className="mt-0.5 text-[10.5px] text-white/90">{layer.d}</div>
                 </div>
               ))}
@@ -538,15 +545,15 @@ export default function WebAnalyticsAgentPage() {
 
       <main className="mx-auto max-w-7xl space-y-6 px-4 pt-6 sm:px-6 lg:px-8">
         {/* Dual-Mode Ingestion & Control Center */}
-        <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+        <section className="rounded-2xl border border-slate-200/80 bg-white/95 p-5 shadow-[0_4px_24px_-6px_rgba(15,23,42,0.06)] backdrop-blur-sm">
           <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
-            <div className="flex flex-wrap items-center gap-2">
+            <div className="inline-flex flex-wrap items-center gap-1.5 rounded-xl bg-slate-100/90 p-1 ring-1 ring-slate-200/70">
               <button
                 onClick={() => setMode("DEFAULT_DE08")}
-                className={`inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs font-bold transition sm:text-sm ${
+                className={`inline-flex items-center gap-2 rounded-lg px-4 py-2 text-xs font-bold transition-all sm:text-sm ${
                   mode === "DEFAULT_DE08"
-                    ? "bg-blue-600 text-white shadow-sm"
-                    : "bg-slate-100 text-slate-700 hover:bg-slate-200"
+                    ? "bg-[#0284C7] text-white shadow-sm shadow-sky-900/15"
+                    : "text-slate-600 hover:bg-white/70 hover:text-slate-900"
                 }`}
               >
                 <Database className="h-4 w-4" />
@@ -554,10 +561,10 @@ export default function WebAnalyticsAgentPage() {
               </button>
               <button
                 onClick={() => setMode("CUSTOM_UPLOAD")}
-                className={`inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs font-bold transition sm:text-sm ${
+                className={`inline-flex items-center gap-2 rounded-lg px-4 py-2 text-xs font-bold transition-all sm:text-sm ${
                   mode === "CUSTOM_UPLOAD"
-                    ? "bg-blue-600 text-white shadow-sm"
-                    : "bg-slate-100 text-slate-700 hover:bg-slate-200"
+                    ? "bg-[#0284C7] text-white shadow-sm shadow-sky-900/15"
+                    : "text-slate-600 hover:bg-white/70 hover:text-slate-900"
                 }`}
               >
                 <FileUp className="h-4 w-4" />
@@ -566,12 +573,12 @@ export default function WebAnalyticsAgentPage() {
             </div>
 
             {/* Auto-Approve Toggle for Checkpoint 2 */}
-            <label className="inline-flex cursor-pointer items-center gap-2.5 rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2 text-xs font-semibold text-slate-700">
+            <label className="inline-flex cursor-pointer items-center gap-2.5 rounded-xl border border-slate-200/90 bg-slate-50/80 px-3.5 py-2 text-xs font-semibold text-slate-700 transition hover:border-sky-200 hover:bg-sky-50/40">
               <input
                 type="checkbox"
                 checked={autoApproveCheckpoint2}
                 onChange={(e) => setAutoApproveCheckpoint2(e.target.checked)}
-                className="h-4 w-4 rounded border-slate-300 text-blue-600 focus:ring-blue-500"
+                className="h-4 w-4 rounded border-slate-300 text-[#0284C7] focus:ring-[#0284C7]"
               />
               <span>
                 Tự động duyệt qua Chốt 2 (Bỏ tạm dừng khi cách ly &gt; 5%)
@@ -581,31 +588,31 @@ export default function WebAnalyticsAgentPage() {
 
           {/* Mode Body */}
           {mode === "DEFAULT_DE08" ? (
-            <div className="mt-4 flex flex-col gap-4 rounded-xl border border-blue-100 bg-blue-50/50 p-4 sm:flex-row sm:items-center sm:justify-between">
+            <div className="mt-4 flex flex-col gap-4 rounded-xl border border-sky-200/70 bg-gradient-to-r from-sky-50/70 via-white to-cyan-50/40 p-4 sm:flex-row sm:items-center sm:justify-between">
               <div className="space-y-1">
                 <div className="text-sm font-bold text-slate-900">
-                  Bộ dữ liệu Chuẩn Đề 08 – Trung tâm Đào tạo Học Mở (12 tệp gốc Read-Only tại <code className="text-blue-700">/public/data/</code>)
+                  Bộ dữ liệu Chuẩn Đề 08 – Trung tâm Đào tạo Học Mở (12 tệp gốc Read-Only tại <code className="rounded bg-sky-100/70 px-1.5 py-0.5 text-[#0369A1]">/public/data/</code>)
                 </div>
                 <p className="text-xs text-slate-600">
-                  Gồm <code className="font-mono">source_A.csv</code> (24,000 dòng) +{" "}
-                  <code className="font-mono">source_B.csv</code> (24,480 dòng, ánh xạ qua{" "}
-                  <code className="font-mono">schema_mapping.json</code>) +{" "}
-                  <code className="font-mono">units, items, parties, events (71,824), targets, context</code>.
+                  Gồm <code className="font-mono text-slate-700">source_A.csv</code> (24,000 dòng) +{" "}
+                  <code className="font-mono text-slate-700">source_B.csv</code> (24,480 dòng, ánh xạ qua{" "}
+                  <code className="font-mono text-slate-700">schema_mapping.json</code>) +{" "}
+                  <code className="font-mono text-slate-700">units, items, parties, events (71,824), targets, context</code>.
                 </p>
               </div>
               <div className="flex flex-wrap gap-2">
                 <button
                   onClick={() => handleActivateAgent()}
                   disabled={Boolean(busyMessage)}
-                  className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 px-5 py-3 text-sm font-extrabold text-white shadow-md transition hover:from-blue-700 hover:to-indigo-700 disabled:opacity-60"
+                  className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#0284C7] to-[#0F3460] px-5 py-3 text-sm font-extrabold text-white shadow-md shadow-sky-700/20 transition-all hover:from-[#0369A1] hover:to-[#0B1F3A] disabled:opacity-60"
                 >
-                  <Sparkles className="h-4 w-4" />
+                  <Sparkles className="h-4 w-4 text-sky-200" />
                   Kích hoạt Agent phân tích
                 </button>
               </div>
             </div>
           ) : (
-            <div className="mt-4 space-y-4 rounded-xl border border-indigo-100 bg-indigo-50/40 p-4">
+            <div className="mt-4 space-y-4 rounded-xl border border-sky-200/70 bg-gradient-to-r from-slate-50 via-white to-sky-50/40 p-4">
               <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
                 <div className="space-y-1">
                   <div className="text-sm font-bold text-slate-900">
@@ -617,8 +624,8 @@ export default function WebAnalyticsAgentPage() {
                 </div>
 
                 <div className="flex flex-wrap items-center gap-2">
-                  <label className="inline-flex cursor-pointer items-center gap-2 rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-xs font-bold text-slate-800 shadow-sm hover:bg-slate-50">
-                    <FileUp className="h-4 w-4 text-blue-600" />
+                  <label className="inline-flex cursor-pointer items-center gap-2 rounded-lg border border-sky-200 bg-white px-3.5 py-2 text-xs font-bold text-[#0F3460] shadow-sm transition hover:border-sky-300 hover:bg-sky-50/50">
+                    <FileUp className="h-4 w-4 text-[#0284C7]" />
                     Chọn tệp CSV từ máy...
                     <input
                       type="file"
@@ -631,7 +638,7 @@ export default function WebAnalyticsAgentPage() {
                   {uploadedSources.length > 0 && (
                     <button
                       onClick={() => handleActivateAgent(uploadedSources)}
-                      className="inline-flex items-center gap-1.5 rounded-lg bg-blue-600 px-4 py-2 text-xs font-bold text-white shadow-sm hover:bg-blue-700"
+                      className="inline-flex items-center gap-1.5 rounded-lg bg-[#0284C7] px-4 py-2 text-xs font-bold text-white shadow-sm transition hover:bg-[#0369A1]"
                     >
                       <Play className="h-3.5 w-3.5" />
                       Chạy Phân tích Tệp Tải lên ({uploadedSources.length})
@@ -641,22 +648,22 @@ export default function WebAnalyticsAgentPage() {
               </div>
 
               {/* 2 Instructor Quick-Test Buttons */}
-              <div className="flex flex-wrap items-center gap-2.5 border-t border-indigo-200/70 pt-3">
-                <span className="text-xs font-bold uppercase tracking-wider text-indigo-900">
+              <div className="flex flex-wrap items-center gap-2.5 border-t border-slate-200/80 pt-3">
+                <span className="text-xs font-bold uppercase tracking-wider text-[#0F3460]">
                   Kiểm thử Nhanh cho Giảng viên:
                 </span>
                 <button
                   onClick={handleRunReplayQuickTest}
                   disabled={Boolean(busyMessage)}
-                  className="inline-flex items-center gap-1.5 rounded-lg bg-indigo-600 px-3.5 py-2 text-xs font-bold text-white shadow-sm hover:bg-indigo-700 disabled:opacity-60"
+                  className="inline-flex items-center gap-1.5 rounded-lg bg-[#0F3460] px-3.5 py-2 text-xs font-bold text-white shadow-sm transition hover:bg-[#0B1F3A] disabled:opacity-60"
                 >
-                  <RefreshCw className="h-3.5 w-3.5" />
+                  <RefreshCw className="h-3.5 w-3.5 text-sky-300" />
                   Nạp thử replay_batch.csv (Lần {replayHistory.length + 1} – Chứng minh Idempotent)
                 </button>
                 {replayHistory.length > 0 && (
                   <button
                     onClick={handleResetReplay}
-                    className="rounded-lg border border-slate-300 bg-white px-2.5 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50"
+                    className="rounded-lg border border-slate-300 bg-white px-2.5 py-2 text-xs font-semibold text-slate-700 transition hover:bg-slate-50"
                   >
                     Reset Replay
                   </button>
@@ -664,9 +671,9 @@ export default function WebAnalyticsAgentPage() {
                 <button
                   onClick={handleTriggerMissingColumnTest}
                   disabled={Boolean(busyMessage)}
-                  className="inline-flex items-center gap-1.5 rounded-lg bg-rose-600 px-3.5 py-2 text-xs font-bold text-white shadow-sm hover:bg-rose-700 disabled:opacity-60"
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-rose-200 bg-rose-50 px-3.5 py-2 text-xs font-bold text-rose-700 shadow-sm transition hover:bg-rose-100 disabled:opacity-60"
                 >
-                  <ShieldAlert className="h-3.5 w-3.5" />
+                  <ShieldAlert className="h-3.5 w-3.5 text-rose-600" />
                   Thử file thiếu cột bắt buộc ([SCHEMA_ERROR] & Bảo toàn kết quả cũ)
                 </button>
               </div>
@@ -675,7 +682,7 @@ export default function WebAnalyticsAgentPage() {
 
           {/* Orchestration Bar: 4 Skills + 4 Checkpoints */}
           <div className="mt-5 border-t border-slate-100 pt-4">
-            <div className="mb-2 text-[11px] font-bold uppercase tracking-wider text-slate-500">
+            <div className="mb-2.5 text-[11px] font-bold uppercase tracking-wider text-slate-500">
               Thanh Điều phối 4 Skills & 4 Chốt Kiểm tra (Checkpoints)
             </div>
             <div className="grid grid-cols-2 gap-2 sm:grid-cols-4 lg:grid-cols-8">
@@ -731,12 +738,12 @@ export default function WebAnalyticsAgentPage() {
               ].map((step) => (
                 <div
                   key={step.label}
-                  className={`rounded-lg border p-2.5 text-xs transition ${
+                  className={`rounded-xl border p-2.5 text-xs transition-all ${
                     step.warn
-                      ? "border-amber-400 bg-amber-50 text-amber-900 ring-2 ring-amber-300"
+                      ? "border-amber-300 bg-amber-50/90 text-amber-950 ring-2 ring-amber-200/80"
                       : step.done
-                      ? "border-emerald-300 bg-emerald-50/70 text-emerald-950"
-                      : "border-slate-200 bg-slate-50 text-slate-500"
+                      ? "border-teal-200 bg-teal-50/60 text-teal-950"
+                      : "border-slate-200/80 bg-slate-50/70 text-slate-500"
                   }`}
                 >
                   <div className="flex items-center justify-between font-bold">
@@ -744,7 +751,7 @@ export default function WebAnalyticsAgentPage() {
                     {step.warn ? (
                       <AlertTriangle className="h-3.5 w-3.5 text-amber-600" />
                     ) : step.done ? (
-                      <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600" />
+                      <CheckCircle2 className="h-3.5 w-3.5 text-teal-600" />
                     ) : null}
                   </div>
                   <div className="mt-0.5 text-[11px] opacity-80">{step.sub}</div>
@@ -756,8 +763,8 @@ export default function WebAnalyticsAgentPage() {
 
         {/* Busy Spinner */}
         {busyMessage && (
-          <div className="flex items-center gap-3 rounded-xl border border-blue-200 bg-blue-50 px-5 py-4 text-sm font-semibold text-blue-900 shadow-sm">
-            <RefreshCw className="h-5 w-5 animate-spin text-blue-600" />
+          <div className="flex items-center gap-3 rounded-xl border border-sky-200 bg-sky-50/90 px-5 py-4 text-sm font-semibold text-[#0F3460] shadow-sm">
+            <RefreshCw className="h-5 w-5 animate-spin text-[#0284C7]" />
             <span>{busyMessage}</span>
           </div>
         )}
@@ -767,10 +774,10 @@ export default function WebAnalyticsAgentPage() {
           <div
             className={`rounded-xl border p-4 shadow-sm ${
               topAlert.kind === "error"
-                ? "border-rose-300 bg-rose-50 text-rose-950"
+                ? "border-rose-200 bg-rose-50/95 text-rose-950"
                 : topAlert.kind === "success"
-                ? "border-emerald-300 bg-emerald-50 text-emerald-950"
-                : "border-blue-300 bg-blue-50 text-blue-950"
+                ? "border-teal-200 bg-teal-50/95 text-teal-950"
+                : "border-sky-200 bg-sky-50/95 text-[#0F3460]"
             }`}
           >
             <div className="flex items-start justify-between gap-3">
@@ -782,7 +789,7 @@ export default function WebAnalyticsAgentPage() {
               </div>
               <button
                 onClick={() => setTopAlert(null)}
-                className="rounded px-2 py-0.5 text-xs font-bold opacity-70 hover:opacity-100"
+                className="rounded-lg px-2.5 py-1 text-xs font-bold opacity-70 transition hover:bg-black/5 hover:opacity-100"
               >
                 Đóng ×
               </button>
@@ -792,16 +799,16 @@ export default function WebAnalyticsAgentPage() {
 
         {/* CHECKPOINT 2 HUMAN-IN-THE-LOOP GATE */}
         {stage === "PAUSED_CHECKPOINT_2" && prepResult && (
-          <section className="rounded-2xl border-2 border-amber-400 bg-amber-50/90 p-6 shadow-md">
-            <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
-              <div className="space-y-2">
-                <div className="inline-flex items-center gap-2 rounded-full bg-amber-600 px-3 py-1 text-xs font-extrabold uppercase tracking-wider text-white">
+          <section className="rounded-2xl border border-amber-300 bg-gradient-to-br from-amber-50/95 via-white to-orange-50/60 p-6 shadow-md ring-1 ring-amber-200/60">
+            <div className="flex flex-col gap-5 lg:flex-row lg:items-start lg:justify-between">
+              <div className="space-y-2.5">
+                <div className="inline-flex items-center gap-2 rounded-full bg-amber-600 px-3.5 py-1 text-xs font-extrabold uppercase tracking-wider text-white shadow-sm">
                   <AlertTriangle className="h-4 w-4" />
                   CHỐT 2: STOP – CHỜ CON NGƯỜI PHÊ DUYỆT (HUMAN-IN-THE-LOOP)
                 </div>
                 <h2 className="text-lg font-extrabold text-slate-900">
                   Cảnh báo Tỷ lệ Cách ly Đạt{" "}
-                  <span className="text-rose-700">
+                  <span className="text-rose-600">
                     {prepResult.qualityReport.reconciliation.quarantine_rate_pct}%
                   </span>{" "}
                   ({formatVnd(prepResult.qualityReport.reconciliation.quarantine_rows)} /{" "}
@@ -810,18 +817,18 @@ export default function WebAnalyticsAgentPage() {
                 <p className="text-xs leading-relaxed text-slate-700 sm:text-sm">
                   Theo quy tắc vận hành an toàn DA301, Agent đã hoàn thành{" "}
                   <strong>Skill 1 (Data Prep)</strong>, đối soát khớp{" "}
-                  <code>48,480 = 45,120 sạch + 2,880 cách ly + 480 trùng</code>, và tạm dừng trước khi tính KPI để Chuyên gia Kiểm định xem xét 6 nhóm lỗi cách ly bên dưới (tuyệt đối không tự điền giá chuẩn <code>standard_price</code>).
+                  <code className="rounded bg-amber-100/70 px-1.5 py-0.5 text-amber-950">48,480 = 45,120 sạch + 2,880 cách ly + 480 trùng</code>, và tạm dừng trước khi tính KPI để Chuyên gia Kiểm định xem xét 6 nhóm lỗi cách ly bên dưới (tuyệt đối không tự điền giá chuẩn <code className="rounded bg-amber-100/70 px-1 py-0.5 text-amber-950">standard_price</code>).
                 </p>
 
-                <div className="grid grid-cols-2 gap-2 pt-2 sm:grid-cols-3 lg:grid-cols-6">
+                <div className="grid grid-cols-2 gap-2.5 pt-2 sm:grid-cols-3 lg:grid-cols-6">
                   {Object.entries(
                     prepResult.qualityReport.quarantine_breakdown.by_reason_code
                   ).map(([code, cnt]) => (
                     <div
                       key={code}
-                      className="rounded-lg border border-amber-300 bg-white p-2.5 shadow-sm"
+                      className="rounded-xl border border-amber-200/90 bg-white p-3 shadow-sm"
                     >
-                      <div className="truncate font-mono text-[10px] font-bold text-amber-900" title={code}>
+                      <div className="truncate font-mono text-[10px] font-bold text-amber-800" title={code}>
                         {code}
                       </div>
                       <div className="mt-1 font-mono text-base font-extrabold text-slate-900">
@@ -835,12 +842,12 @@ export default function WebAnalyticsAgentPage() {
               <div className="flex shrink-0 flex-col gap-2">
                 <button
                   onClick={handleApproveCheckpoint2}
-                  className="inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-600 px-5 py-3.5 text-sm font-extrabold text-white shadow-md transition hover:bg-emerald-700"
+                  className="inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-teal-600 to-emerald-600 px-5 py-3.5 text-sm font-extrabold text-white shadow-md shadow-teal-700/20 transition hover:from-teal-700 hover:to-emerald-700"
                 >
                   <UserCheck className="h-5 w-5" />
                   Phê duyệt & Tiếp tục chạy Skill 2–4
                 </button>
-                <span className="text-center text-[11px] text-amber-900">
+                <span className="text-center text-[11px] font-medium text-amber-900/80">
                   Bạn có thể rà soát bảng cách ly ở Tab 1 ngay bên dưới trước khi bấm phê duyệt.
                 </span>
               </div>
@@ -850,15 +857,15 @@ export default function WebAnalyticsAgentPage() {
 
         {/* Idle Welcome State */}
         {stage === "IDLE" && !prepResult && (
-          <section className="rounded-2xl border border-dashed border-slate-300 bg-white p-10 text-center shadow-sm">
-            <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-blue-50 text-blue-600">
+          <section className="rounded-2xl border border-sky-200/70 bg-gradient-to-b from-white to-sky-50/30 p-10 text-center shadow-[0_4px_24px_-6px_rgba(15,23,42,0.05)]">
+            <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-sky-100/80 text-[#0284C7] ring-1 ring-sky-200">
               <Sparkles className="h-7 w-7" />
             </div>
             <h2 className="mt-4 text-lg font-bold text-slate-900">
               Sẵn sàng Khởi chạy Hệ thống Phân tích Tất định Đề 08
             </h2>
             <p className="mx-auto mt-1.5 max-w-2xl text-xs leading-relaxed text-slate-600 sm:text-sm">
-              Bấm nút <strong>&ldquo;Kích hoạt Agent phân tích&rdquo;</strong> ở trên để trình duyệt đọc trực tiếp 12 tệp dữ liệu gốc từ <code>/public/data/</code> và tính toán 100% thời gian thực bằng <code>PapaParse</code> + <code>decimal.js (ROUND_HALF_UP)</code>.
+              Bấm nút <strong>&ldquo;Kích hoạt Agent phân tích&rdquo;</strong> ở trên để trình duyệt đọc trực tiếp 12 tệp dữ liệu gốc từ <code className="rounded bg-slate-100 px-1.5 py-0.5 text-[#0369A1]">/public/data/</code> và tính toán 100% thời gian thực bằng <code className="rounded bg-slate-100 px-1.5 py-0.5 text-[#0369A1]">PapaParse</code> + <code className="rounded bg-slate-100 px-1.5 py-0.5 text-[#0369A1]">decimal.js (ROUND_HALF_UP)</code>.
             </p>
           </section>
         )}
@@ -866,7 +873,7 @@ export default function WebAnalyticsAgentPage() {
         {/* 5 Analytical Tabs Navigation & Content */}
         {prepResult && (
           <section className="space-y-5">
-            <div className="grid grid-cols-1 gap-1.5 border-b border-slate-200 pb-3 sm:grid-cols-2 lg:grid-cols-5">
+            <div className="grid grid-cols-1 gap-1.5 rounded-2xl border border-slate-200/80 bg-white/95 p-1.5 shadow-sm sm:grid-cols-2 lg:grid-cols-5">
               {[
                 {
                   id: "TAB_1" as const,
@@ -906,17 +913,17 @@ export default function WebAnalyticsAgentPage() {
                     key={tab.id}
                     disabled={tab.locked}
                     onClick={() => setActiveTab(tab.id)}
-                    className={`inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-xl px-2.5 py-2.5 text-xs font-bold transition ${
+                    className={`inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-xl px-3 py-2.5 text-xs font-bold transition-all ${
                       tab.locked
-                        ? "cursor-not-allowed bg-slate-100 text-slate-400"
+                        ? "cursor-not-allowed bg-slate-50 text-slate-400"
                         : active
-                        ? "bg-slate-900 text-white shadow-sm"
-                        : "bg-white text-slate-700 ring-1 ring-slate-200 hover:bg-slate-50"
+                        ? "bg-gradient-to-r from-[#0F3460] to-[#0284C7] text-white shadow-sm shadow-sky-900/15"
+                        : "bg-transparent text-slate-600 hover:bg-sky-50/70 hover:text-[#0F3460]"
                     }`}
                   >
                     <Icon className="h-3.5 w-3.5 shrink-0" />
                     <span className="truncate">{tab.label}</span>
-                    {tab.locked && <span className="shrink-0 text-[10px]">(Chờ Chốt 2)</span>}
+                    {tab.locked && <span className="shrink-0 text-[10px] opacity-75">(Chờ Chốt 2)</span>}
                   </button>
                 );
               })}

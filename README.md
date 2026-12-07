@@ -15,9 +15,9 @@
 |---:|---|---|---|:---:|
 | 1 | **Nguyễn Thu Hương** *(Trưởng nhóm)* | **Thiết lập Skill, Xây dựng Web** | Thiết lập 4 Skills chuẩn tất định (`data_prep`, `eda_analysis`, `kpi_engine`, `diagnostic`), bộ 8 kịch bản kiểm thử, xây dựng & triển khai Web Analytics Agent trên Vercel | **100%** |
 | 2 | **La Thị Ngọc Anh** | **Thiết kế Slide** | Thiết kế bộ Slide thuyết trình chính thức 17 trang, trực quan hóa sơ đồ kiến trúc 5 tầng, 3 cơ chế an toàn, biểu đồ & khung F-C-A-I | **100%** |
-| 3 | **Nguyễn Phương Linh** | **Soạn báo cáo** | Biên soạn Mở đầu, Chương 1 (Kiến trúc hệ thống, 3 cơ chế kiểm soát an toàn, 4 chốt chất lượng) & Chương 2 (Làm sạch, khử trùng, cách ly, ghép nối dữ liệu) | **100%** |
-| 4 | **Đào Thị Ánh Tuyết** | **Soạn báo cáo** | Biên soạn Chương 3 (Phân tích khám phá EDA, kiểm định Spearman, ngoại lai) & Chương 4 (Hệ thống 6 KPI năm 2025, phân rã 5 chiều Q3–Q4, 2 giả thuyết) | **100%** |
-| 5 | **Vũ Anh Thư** | **Soạn báo cáo** | Biên soạn Chương 5 (Hồ sơ 8 bài kiểm thử độc lập, thực nghiệm Replay, nhật ký chạy) & Chương 6 (Tổng hợp 3 Insight F-C-A-I, 2 Hành động quản trị) | **100%** |
+| 3 | **Nguyễn Phương Linh** | **Soạn báo cáo** | Biên soạn Lời mở đầu, Phần 1 (Tổng quan bài toán kinh doanh, kiến trúc 5 tầng, 3 cơ chế kiểm soát an toàn, 4 chốt chất lượng) & Phần 2 (Chuẩn bị, làm sạch, khử trùng, cách ly, ghép nối dữ liệu) | **100%** |
+| 4 | **Đào Thị Ánh Tuyết** | **Soạn báo cáo** | Biên soạn Phần 3 (Phân tích khám phá EDA, giải thích chỉ số, kiểm định Spearman `rho = 0.006832, p = 0.173`, ngoại lai) & Phần 4 (Hệ thống 6 KPI năm 2025, phân rã 5 chiều Q3–Q4, 2 giả thuyết) | **100%** |
+| 5 | **Vũ Anh Thư** | **Soạn báo cáo** | Biên soạn Phần 5 (Hồ sơ 8 bài kiểm thử độc lập, thực nghiệm Replay lũy đẳng, 3 Insight F-C-A-I, 2 Hành động quản trị) & Kết luận báo cáo | **100%** |
 
 ---
 
