@@ -5,8 +5,8 @@
 
 ## 1. Thông tin Truy cập Agent Trực tuyến & Phân công Nhóm 5
 
+- **URL Web Analytics Agent trực tuyến (Vercel):** https://da-301-gi-a-m-n-08-nh-m-5.vercel.app/
 - **Kho mã nguồn GitHub đã triển khai:** https://github.com/nguyenhuong27012007-glitch/DA301-Gi-a-m-n--08-Nh-m-5
-- **URL Web Analytics Agent trực tuyến (Vercel):** *(Đã triển khai từ nhánh `main` của kho GitHub trên với cấu hình `Root Directory = web-agent` — xem URL trực tiếp tại mục nộp link trên Biểu mẫu DA301 hoặc điền bổ sung tại đây nếu nén thư mục gửi riêng: `https://da-301-gi-a-m-n-08-nh-m-5.vercel.app/`)*
 - **Quyền truy cập & Tài khoản thử:** **Truy cập công khai trực tiếp (Public Access – Không yêu cầu tài khoản đăng nhập)**. Giảng viên mở URL là có thể chọn nguồn dữ liệu (bộ Đề 08 hoặc tải tệp CSV từ máy), kích hoạt Agent xử lý qua chốt kiểm tra Human-in-the-loop và xem/tải toàn bộ kết quả ngay trên trình duyệt.
 
 ### Bảng phân công 5 thành viên Nhóm 5
