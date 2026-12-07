@@ -1,9 +1,9 @@
 # BÁO CÁO KIỂM THỬ TẤT ĐỊNH HỆ THỐNG PHÂN TÍCH ĐỀ 08 – TRUNG TÂM HỌC MỞ
 
-- **Thời điểm chạy (UTC):** `2026-12-04T08:45:57.433845+00:00`
+- **Thời điểm chạy (UTC):** `2026-12-07T04:33:46.232717+00:00`
 - **Tổng số bài kiểm thử bắt buộc:** `8`
 - **Số bài đạt (PASS):** `8/8` (`100.0%`)
-- **Tính tái lập 2 lần chạy liên tiếp:** `PASS` (Run 1: `22.46s`, Run 2: `16.8131s`)
+- **Tính tái lập 2 lần chạy liên tiếp:** `PASS` (Run 1: `21.836s`, Run 2: `19.8182s`)
 
 ## Tổng hợp Trạng thái 8 Bài Kiểm Thử Bắt Buộc
 

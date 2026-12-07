@@ -1,6 +1,6 @@
 {
   "dataset": "De_08 - Trung tam dao tao Hoc Mo",
-  "executed_at_utc": "2026-12-04T08:45:57.433845+00:00",
+  "executed_at_utc": "2026-12-07T04:33:46.232717+00:00",
   "total_tests": 8,
   "passed_tests": 8,
   "failed_tests": 0,
@@ -9,8 +9,8 @@
   "dual_pipeline_run_summary": {
     "deterministic_reproducibility_verified": true,
     "all_deterministic_files_byte_identical": true,
-    "run_1_duration_sec": 22.46,
-    "run_2_duration_sec": 16.8131
+    "run_1_duration_sec": 21.836,
+    "run_2_duration_sec": 19.8182
   },
   "tests": [
     {

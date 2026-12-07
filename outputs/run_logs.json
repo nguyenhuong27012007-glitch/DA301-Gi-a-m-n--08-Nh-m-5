@@ -6,14 +6,14 @@
   "runs": [
     {
       "run_number": 1,
-      "started_at_utc": "2026-12-04T08:45:05.260425+00:00",
-      "finished_at_utc": "2026-12-04T08:45:27.720536+00:00",
-      "total_duration_sec": 22.46,
+      "started_at_utc": "2026-12-07T04:32:38.377185+00:00",
+      "finished_at_utc": "2026-12-07T04:33:00.201181+00:00",
+      "total_duration_sec": 21.836,
       "step_timings_sec": {
-        "skill_1_data_prep_sec": 6.9559,
-        "skill_2_eda_analysis_sec": 8.2353,
-        "skill_3_kpi_engine_sec": 3.6242,
-        "skill_4_diagnostic_sec": 3.6445
+        "skill_1_data_prep_sec": 7.9199,
+        "skill_2_eda_analysis_sec": 8.2937,
+        "skill_3_kpi_engine_sec": 2.528,
+        "skill_4_diagnostic_sec": 3.0943
       },
       "key_metrics_snapshot": {
         "raw_rows": 48480,
@@ -42,14 +42,14 @@
     },
     {
       "run_number": 2,
-      "started_at_utc": "2026-12-04T08:45:27.940954+00:00",
-      "finished_at_utc": "2026-12-04T08:45:44.748409+00:00",
-      "total_duration_sec": 16.8131,
+      "started_at_utc": "2026-12-07T04:33:00.344390+00:00",
+      "finished_at_utc": "2026-12-07T04:33:20.161913+00:00",
+      "total_duration_sec": 19.8182,
       "step_timings_sec": {
-        "skill_1_data_prep_sec": 6.1302,
-        "skill_2_eda_analysis_sec": 7.4215,
-        "skill_3_kpi_engine_sec": 1.6711,
-        "skill_4_diagnostic_sec": 1.5904
+        "skill_1_data_prep_sec": 5.6931,
+        "skill_2_eda_analysis_sec": 8.0398,
+        "skill_3_kpi_engine_sec": 2.9499,
+        "skill_4_diagnostic_sec": 3.1353
       },
       "key_metrics_snapshot": {
         "raw_rows": 48480,
