@@ -27,8 +27,8 @@
 - [MỞ ĐẦU VÀ TÓM TẮT ĐIỀU HÀNH](#mở-đầu-và-tóm-tắt-điều-hành)
 - [CHƯƠNG 1. THIẾT KẾ KIẾN TRÚC DATA ANALYTICS AGENT, ĐẶC TẢ 4 SKILLS VÀ PHÂN CÔNG NHÓM 5](#chương-1-thiết-kế-kiến-trúc-data-analytics-agent-đặc-tả-4-skills-và-phân-công-nhóm-5)
   - [1.1. Bối cảnh nghiệp vụ và nguyên tắc thiết kế tất định](#11-bối-cảnh-nghiệp-vụ-và-nguyên-tắc-thiết-kế-tất-định)
-  - [1.2. Kiến trúc hệ thống 5 tầng từ tiếp nhận dữ liệu đến xuất bản báo cáo](#12-kiến-trúc-hệ-thống-5-tầng-từ-tiếp-nhận-dữ-liệu-đến-xuất-bản-báo-cáo)
-  - [1.3. Quy chế 4 chốt kiểm tra tự động và kiểm soát con người (GO / STOP / HITL)](#13-quy-chế-4-chốt-kiểm-tra-tự-động-và-kiểm-soát-con-người-go--stop--hitl)
+  - [1.2. Kiến trúc 5 tầng hệ thống tự chủ và 3 cơ chế kiểm soát an toàn bắt buộc](#12-kiến-trúc-5-tầng-hệ-thống-tự-chủ-và-3-cơ-chế-kiểm-soát-an-toàn-bắt-buộc)
+  - [1.3. Quy chế 4 chốt kiểm tra chất lượng (GO / STOP / HITL)](#13-quy-chế-4-chốt-kiểm-tra-chất-lượng-go--stop--hitl)
   - [1.4. Đặc tả kỹ thuật 4 Skills chuyên biệt và cơ chế tích hợp Agent](#14-đặc-tả-kỹ-thuật-4-skills-chuyên-biệt-và-cơ-chế-tích-hợp-agent)
   - [1.5. Phân công nhiệm vụ thực tế của 5 thành viên Nhóm 5](#15-phân-công-nhiệm-vụ-thực-tế-của-5-thành-viên-nhóm-5)
 - [CHƯƠNG 2. KHẢO SÁT, CHUẨN HÓA, LÀM SẠCH VÀ HỢP NHẤT DỮ LIỆU](#chương-2-khảo-sát-chuẩn-hóa-làm-sạch-và-hợp-nhất-dữ-liệu)
@@ -135,11 +135,11 @@ Dữ liệu vận hành của Trung tâm đào tạo Học Mở có ba đặc th
 
 Để đảm bảo độ chính xác tuyệt đối, Nhóm 5 thiết kế hệ thống theo nguyên tắc **100% Tất định (Deterministic Analytics Architecture)**: dữ liệu gốc trong `Du_lieu/De_08` được giữ nguyên ở chế độ chỉ đọc (Read-Only, kiểm chứng bằng mã băm `SHA-256` trong `manifest.json`), mọi kết quả đầu ra nằm tách biệt tại thư mục `outputs/`, và toàn bộ quy tắc làm sạch – tính toán được đồng bộ 1–1 giữa Pipeline Python (`run_pipeline.py`) và ứng dụng Web Analytics Agent trực tuyến trên nền tảng Vercel (`web-agent/`).
 
-### 1.2. Kiến trúc hệ thống 5 tầng từ tiếp nhận dữ liệu đến xuất bản báo cáo
+### 1.2. Kiến trúc 5 tầng hệ thống tự chủ và 3 cơ chế kiểm soát an toàn bắt buộc
 
 ```mermaid
 flowchart TD
-    subgraph L1["Tầng 1: Tiếp nhận Dữ liệu Gốc (Read-Only Layer)"]
+    subgraph L1["Tầng 1: Tiếp nhận & Kết nối"]
         A1["source_A.csv (24.000 dòng)"]
         A2["source_B.csv (24.480 dòng)"]
         A3["schema_mapping.json & manifest.json"]
@@ -147,25 +147,25 @@ flowchart TD
         A5["Bổ sung: events (71.824), targets (360), context (360)"]
     end
 
-    subgraph L2["Tầng 2: Điều phối Trung tâm (Orchestrator Layer)"]
+    subgraph L2["Tầng 2: Lập kế hoạch & Điều phối"]
         O1["run_pipeline.py & Web Agent State Machine"]
     end
 
-    subgraph L3["Tầng 3 & 4: 4 Skills Chuyên biệt & Thực thi Tính toán Chính xác"]
-        C1{"Chốt 1: Schema & PK"}
+    subgraph L3["Tầng 3: 4 Kỹ năng chuyên biệt & Tầng 4: Sandbox số học cô lập"]
+        C1{"Chốt 1: Kiểm tra đầu vào"}
         S1["Skill 1: data_prep"]
-        C2{"Chốt 2: Đối soát dòng &\nCách ly <= 5% (HITL)"}
+        C2{"Chốt 2: Ngưỡng lỗi <= 5%\n& Phê duyệt con người"}
         S2["Skill 2: eda_analysis"]
         S3["Skill 3: kpi_engine"]
-        C3{"Chốt 3: Chống nhân dòng\n& nhân bản chỉ tiêu"}
+        C3{"Chốt 3: Đối soát tổng\nkiểm tra (100%)"}
         S4["Skill 4: diagnostic"]
-        C4{"Chốt 4: Đối soát 5 chiều\n& 8/8 Test Độc lập"}
+        C4{"Chốt 4: Hợp lý & nghiệm thu\nđộc lập (8/8 PASS)"}
     end
 
-    subgraph L5["Tầng 5: Kiểm soát HITL & Bàn giao"]
+    subgraph L5["Tầng 5: Kiểm soát & Phê duyệt"]
         R1["Hồ sơ CSV/JSON sạch tại outputs/"]
         R2["Dashboard Web Agent Vercel (5 Tab)"]
-        R3["Báo cáo 3 Insight, 2 Hành động & Slide"]
+        R3["Báo cáo 3 Insight, 2 Hành động & Slide 17 trang"]
     end
 
     A1 & A2 & A3 & A4 & A5 --> O1 --> C1
@@ -177,26 +177,31 @@ flowchart TD
 ```
 *Hình 1.1: Sơ đồ luồng kiến trúc 5 tầng và 4 chốt kiểm tra của hệ thống Data Analytics Agent*
 
-**Bảng 1.1: Đặc tả kiến trúc 5 tầng của hệ thống Data Analytics Agent**
+**Bảng 1.1: Đặc tả kiến trúc 5 tầng hệ thống tự chủ của Data Analytics Agent**
 
 | Tầng kiến trúc | Đầu vào (Input) | Công cụ & Thư viện xử lý | Đầu ra (Output) |
 |---|---|---|---|
-| **Tầng 1: Tiếp nhận dữ liệu gốc (Read-Only)** | 12 tệp gốc tại `Du_lieu/De_08/` (`source_A`, `source_B`, danh mục, `events`, `targets`, `context`, `manifest`) | Python `csv` (`utf-8-sig`), `hashlib` (`SHA-256`), TypeScript `PapaParse` | Luồng bản ghi thô gắn đầy đủ dấu vết `source_file` và `source_row` |
-| **Tầng 2: Điều phối trung tâm (Orchestrator)** | Trạng thái 4 chốt kiểm tra, cấu hình ngưỡng cách ly an toàn `5,00%` | `run_pipeline.py` (CLI) và React State Machine (`page.tsx`) | Lệnh tự động chuyển bước (`GO`) hoặc chặn dừng an toàn (`STOP` / `HITL`) |
-| **Tầng 3: Tổ hợp 4 Skills chuyên biệt** | Dữ liệu đã qua kiểm định khế ước cột và khóa danh mục | Mô-đun `data_prep`, `eda_analysis`, `kpi_engine`, `diagnostic` | Bảng sạch/cách ly/trùng, thống kê EDA, bảng KPI và bảng đóng góp 5 chiều |
-| **Tầng 4: Thực thi tính toán chính xác** | Các trường số lượng, đơn giá, chiết khấu, chi phí trực tiếp, chỉ tiêu | `decimal.Decimal` / `decimal.js` (`ROUND_HALF_UP`), `scipy.stats`, `matplotlib`, `Recharts` | Số liệu tài chính chính xác đến từng đồng VNĐ và 4 biểu đồ PNG 300 DPI |
-| **Tầng 5: Kiểm soát HITL & Bàn giao** | Toàn bộ tệp trong `outputs/` và phiên tương tác trên trình duyệt | `run_all_tests.py`, `verify_kpi_independent.py`, `verify_vs_python.ts`, Vercel | Web Agent trực tuyến 5 Tab, hồ sơ 8/8 test PASS, Báo cáo và Slide thuyết trình |
+| **Tầng 1: Tiếp nhận & Kết nối** | 12 tập dữ liệu gốc tại `Du_lieu/De_08/` ở chế độ chỉ đọc (`source_A/B`, danh mục, `events`, `targets`, `context`, `manifest`) | Python `csv` (`utf-8-sig`), `hashlib` (`SHA-256`), TypeScript `PapaParse` | Luồng bản ghi thô gắn đầy đủ dấu vết nguồn (`source_file`, `source_row`) để đối soát |
+| **Tầng 2: Lập kế hoạch & Điều phối** | Trạng thái 4 chốt kiểm tra chất lượng, cấu hình ngưỡng lỗi cách ly `5,00%` | `run_pipeline.py` (CLI) và React State Machine (`page.tsx`) | Điều khiển tuần tự quy trình và kích hoạt chốt kiểm tra giữa các chặng (`GO` / `STOP` / `HITL`) |
+| **Tầng 3: 4 Kỹ năng chuyên biệt** | Dữ liệu đã qua kiểm định khế ước cột và khóa danh mục | Mô-đun `data_prep` → `eda_analysis` → `kpi_engine` → `diagnostic` | Chuỗi xử lý: Làm sạch → Khám phá → Tính KPI → Chẩn đoán đa chiều |
+| **Tầng 4: Sandbox số học cô lập** | Các trường số lượng, đơn giá, chiết khấu, chi phí trực tiếp, chỉ tiêu | `decimal.Decimal` / `decimal.js` (`ROUND_HALF_UP`), `scipy.stats`, `matplotlib`, `Recharts` | Phép tính tài chính và thống kê chuẩn xác đến từng đồng VNĐ, không để AI ước lượng |
+| **Tầng 5: Kiểm soát & Phê duyệt** | Toàn bộ tệp trong `outputs/` và phiên tương tác trên trình duyệt | Cổng phê duyệt con người (HITL), `run_all_tests.py`, `verify_kpi_independent.py`, Vercel | Bảng điều khiển Web Agent 5 Tab, hồ sơ 8/8 test PASS, Báo cáo và Slide 17 trang |
 
-### 1.3. Quy chế 4 chốt kiểm tra tự động và kiểm soát con người (GO / STOP / HITL)
+**Ba cơ chế kiểm soát an toàn bắt buộc xuyên suốt hệ thống:**
+1. **Cơ chế 01 – Chỉ đọc dữ liệu gốc (*Read-only Data Guard*):** Bảo vệ nguyên vẹn 12 tập dữ liệu nguồn trong `Du_lieu/De_08/`, tuyệt đối không ghi đè hay tự điền bù giá trị gốc.
+2. **Cơ chế 02 – Bắt buộc gọi công cụ tính toán (*Deterministic Tool Enforcement*):** Mọi chỉ số tài chính và kiểm định thống kê chạy trong Sandbox cô lập, cấm AI tự ước lượng số liệu.
+3. **Cơ chế 03 – Cổng phê duyệt con người (*Human-in-the-loop Gate*):** Tự động dừng luồng xử lý khi dữ liệu vượt ngưỡng rủi ro để chuyên viên thẩm định trước khi chạy tiếp.
 
-**Bảng 1.2: Quy chế vận hành 4 chốt kiểm tra giữa tự động đi tiếp (GO) và dừng chờ con người (STOP / HITL)**
+### 1.3. Quy chế 4 chốt kiểm tra chất lượng (GO / STOP / HITL)
 
-| Chốt kiểm tra | Điều kiện Agent đi tiếp (GO) | Điều kiện bắt buộc dừng (STOP / HITL) | Cơ chế bảo vệ khi dừng |
+**Bảng 1.2: Quy chế 4 chốt kiểm tra chất lượng giữa tự động đi tiếp (GO) và dừng thẩm định (STOP / HITL)**
+
+| Chốt kiểm tra chất lượng | Điều kiện Agent đi tiếp (GO) | Điều kiện bắt buộc dừng (STOP / HITL) | Cơ chế bảo vệ khi dừng |
 |---|---|---|---|
-| **Chốt 1: Khế ước Schema & Khóa danh mục** *(Trước Skill 1)* | Đủ 12 cột bắt buộc sau ánh xạ `schema_mapping.json`; khóa chính `units` (30), `items` (120), `parties` (6.000), `events` (71.824) duy nhất 100%. | Thiếu cột bắt buộc (`[SCHEMA_ERROR]`) hoặc trùng/rỗng khóa chính bảng danh mục. | Dừng ngay trước khi mở tệp ghi; giữ nguyên vẹn 100% kết quả hợp lệ trước đó. |
-| **Chốt 2: Đối soát dòng & Ngưỡng cách ly** *(Sau Skill 1)* | Khớp `raw = clean + quarantine + duplicate`; 0 xung đột khóa; tỷ lệ cách ly `<= 5,00%` (hoặc đã được người dùng duyệt). | **Hard Stop:** Trùng `record_id` nhưng khác nội dung.<br>**HITL Pause:** Tỷ lệ cách ly `> 5,00%` (thực tế Đề 08 là **5,94%**). | Cách ly cả nhóm mã xung đột; trên Web Agent bật cảnh báo chờ con người kiểm tra Tab 1 và bấm phê duyệt. |
-| **Chốt 3: Toàn vẹn nối bảng & Chỉ tiêu** *(Skill 1 & Skill 3)* | Số dòng sạch giữ nguyên `45.120`, doanh thu giữ nguyên `465,72 tỷ VNĐ`, tổng chỉ tiêu sau nối đúng bằng `482,96 tỷ VNĐ`. | Phép nối làm tăng số giao dịch, nhân bản chỉ tiêu tháng hoặc kéo ngược dòng cách ly từ `events.csv`. | Hủy phiên xuất hiện tại, ném ngoại lệ kiểm soát để rà soát bước tiền tổng hợp. |
-| **Chốt 4: Đối soát phân rã & KPI độc lập** *(Sau Skill 4)* | Cả 5 chiều phân rã khớp `sum(delta) = +2.316.746.530 VNĐ`; sai số KPI độc lập bằng `0,00 VNĐ`; đạt `8/8` bài kiểm thử. | Tổng đóng góp thành phần lệch khỏi biến động tổng Q4 – Q3 hoặc sai số đối soát độc lập khác `0`. | Chặn xuất bản báo cáo cuối cùng, ghi nhận trạng thái `FAIL` trong hồ sơ kiểm thử. |
+| **Chốt 1 – Kiểm tra đầu vào** *(Input & Schema Check)* | Xác nhận đủ 12 trường bắt buộc sau ánh xạ `schema_mapping.json` và khóa danh mục `units` (30), `items` (120), `parties` (6.000), `events` (71.824) duy nhất 100%. | Thiếu cột bắt buộc (`[SCHEMA_ERROR]`) hoặc trùng/rỗng khóa chính bảng danh mục. | Tự ngắt an toàn ngay trước khi mở tệp ghi và giữ nguyên 100% kết quả hợp lệ trước đó. |
+| **Chốt 2 – Ngưỡng lỗi & phê duyệt con người** *(Human-in-the-loop Gate)* | Khớp `raw = clean + quarantine + duplicate`; 0 mã xung đột nội dung; tỷ lệ lỗi `<= 5,00%` (hoặc đã được chuyên viên phê duyệt). | **Hard Stop:** Trùng mã nhưng xung đột nội dung.<br>**HITL Gate:** Tỷ lệ lỗi vượt trần `5%` (thực tế Đề 08 là **5,94%**). | Cách ly toàn bộ mã xung đột nội dung; vượt trần 5% sẽ tạm dừng để chuyên viên thẩm định Tab 1. |
+| **Chốt 3 – Đối soát tổng kiểm tra** *(Reconciliation Check)* | Số giao dịch (`45.120`), tổng doanh thu (`465,72 tỷ VNĐ`) và tổng chỉ tiêu kế hoạch (`482,96 tỷ VNĐ`) trước – sau ghép nối khớp 100%. | Phép ghép nối làm tăng số giao dịch, nhân bản chỉ tiêu kế hoạch hoặc kéo ngược dòng cách ly. | Hủy phiên xuất hiện tại, ném ngoại lệ kiểm soát để rà soát bước tiền tổng hợp. |
+| **Chốt 4 – Hợp lý & nghiệm thu độc lập** *(Sanity & Independent Check)* | Phân rã 5 chiều khớp hoàn toàn biến động toàn hệ thống (`+2,32 tỷ VNĐ`), kiểm chứng độc lập không lệch 1 đồng nào và đạt `8/8` kịch bản kiểm thử. | Tổng đóng góp thành phần lệch khỏi biến động tổng Q4 – Q3 hoặc sai số đối soát độc lập khác `0`. | Chặn xuất bản báo cáo cuối cùng, ghi nhận trạng thái `FAIL` trong hồ sơ kiểm thử. |
 
 ### 1.4. Đặc tả kỹ thuật 4 Skills chuyên biệt và cơ chế tích hợp Agent
 
@@ -213,15 +218,15 @@ Hệ thống phân rã nghiệp vụ phân tích thành **4 Skills độc lập*
 
 ### 1.5. Phân công nhiệm vụ thực tế của 5 thành viên Nhóm 5
 
-**Bảng 1.4: Bảng phân công công việc, sản phẩm bàn giao và trách nhiệm giải trình của 5 thành viên Nhóm 5**
+**Bảng 1.4: Bảng phân công nhiệm vụ, hạng mục bàn giao và mức độ hoàn thành của 5 thành viên Nhóm 5**
 
-| STT | Họ và tên | Vai trò phụ trách | Phần việc & Sản phẩm bàn giao | Chỉ số & Phép kiểm tra giải trình |
-|:---:|---|---|---|---|
-| 1 | **Nguyễn Thu Hương** *(Trưởng nhóm)* | Kiến trúc hệ thống & Điều phối HITL | Thiết kế kiến trúc 5 tầng, 4 chốt kiểm tra (`run_pipeline.py`, `page.tsx`), tổng hợp 3 Insight F-C-A-I & 2 Hành động. | Ngưỡng dừng Chốt 2 (`5,94% > 5%`); **Test 8** (Thiếu cột bắt buộc & Bảo toàn kết quả cũ + SHA-256). |
-| 2 | **La Thị Ngọc Anh** | Kỹ thuật dữ liệu (Task 2 – Skill 1) | Xây dựng `data_prep.py` & `dataPrep.ts`: ánh xạ cột, chuẩn hóa, khử trùng, cách ly 6 nhóm lỗi, tiền tổng hợp `events.csv`, Tab 1. | Đối soát `48.480 = 45.120 + 2.880 + 480`; xử lý `11.412` dòng không sự kiện (`NA`); **Test 1, Test 2, Test 3, Test 5**. |
-| 3 | **Nguyễn Phương Linh** | Phân tích khám phá (Task 3 – Skill 2) | Xây dựng `eda_analysis.py` & Tab 2: thống kê `COMPLETED` (`ddof=1`), kiểm định Spearman, xét ngoại lai IQR và vẽ 4 biểu đồ 300 DPI. | Giải thích `mean` vs `median`, `std` (`CV = 142,78%`), `Spearman rho = 0,0068`, ngoại lai `D08-047932`; **Test 4**. |
-| 4 | **Đào Thị Ánh Tuyết** | Hệ thống KPI & Chẩn đoán (Skill 3 & 4) | Xây dựng `kpi_engine.py`, `diagnostic.py` & Tab 3: 6 KPI chống nhân chỉ tiêu, phân rã 5 chiều Q3–Q4, bảng chéo kênh × nhóm khóa & 2 giả thuyết. | 6 KPI năm 2025 (`465,72 tỷ` DT, đạt chỉ tiêu `96,43%`), nghịch lý Q3–Q4, đối soát 5 chiều; **Test 6** (`10,5 → 11` & chia 0). |
-| 5 | **Vũ Anh Thư** | Kiểm thử độc lập & Triển khai (Task 5) | Xây dựng `run_all_tests.py`, `verify_kpi_independent.py`, `verify_vs_python.ts`, Tab 4–5, nhật ký chạy/sửa lỗi & triển khai Vercel. | Đối soát độc lập 6/6 KPI sai số `0,00` & 68 chỉ số Web vs Python; **Test 7** (Replay `replay_batch.csv` 2 lần giữ `46.120` dòng). |
+| STT | Thành viên | Mảng công việc phụ trách | Chi tiết hạng mục thực hiện & Nội dung giải trình | Mức độ hoàn thành |
+|:---:|---|---|---|:---:|
+| 1 | **Nguyễn Thu Hương** *(Trưởng nhóm)* | **Thiết lập Skill, Xây dựng Web** | Thiết lập 4 Skills tất định (`data_prep`, `eda_analysis`, `kpi_engine`, `diagnostic`), bộ 8 kịch bản kiểm thử độc lập, xây dựng & triển khai Web Analytics Agent lên Vercel; giải trình kiến trúc, mã nguồn & kiểm thử. | **100%** |
+| 2 | **La Thị Ngọc Anh** | **Thiết kế Slide** | Thiết kế bộ Slide thuyết trình chính thức 17 trang, trực quan hóa sơ đồ kiến trúc 5 tầng, 3 cơ chế an toàn, 4 chốt kiểm tra, hệ thống biểu đồ & khung F-C-A-I; giải trình bối cảnh & tổng quan trực quan. | **100%** |
+| 3 | **Nguyễn Phương Linh** | **Soạn báo cáo** | Biên soạn Mở đầu, Chương 1 (Kiến trúc 5 tầng, 3 cơ chế an toàn, 4 chốt kiểm tra) & Chương 2 (Làm sạch, khử trùng `480` dòng, cách ly `2.880` dòng, ghép nối dữ liệu); giải trình đối soát chất lượng dữ liệu. | **100%** |
+| 4 | **Đào Thị Ánh Tuyết** | **Soạn báo cáo** | Biên soạn Chương 3 (Thống kê mô tả `COMPLETED`, 4 biểu đồ EDA, kiểm định Spearman, ngoại lai IQR) & Chương 4 (Hệ thống 6 KPI năm 2025, phân rã 5 chiều Q3–Q4, 2 giả thuyết); giải trình chỉ số EDA & KPI. | **100%** |
+| 5 | **Vũ Anh Thư** | **Soạn báo cáo** | Biên soạn Chương 5 (Hồ sơ bằng chứng 8 kịch bản kiểm thử, thực nghiệm Replay 2 lần, nhật ký chạy) & Chương 6 (Tổng hợp 3 Insight F-C-A-I, 2 Hành động quản trị); giải trình bằng chứng kiểm thử & hành động. | **100%** |
 
 ---
 
@@ -505,34 +510,34 @@ Bộ kiểm thử `tests/run_all_tests.py` vượt qua **8/8 bài kiểm thử b
 
 ### 6.1. Ba Insight cốt lõi có dẫn chứng số liệu theo khung F-C-A-I
 
-#### 6.1.1. Insight 1: Nghịch lý tăng trưởng Quý IV – Chiết khấu sâu ở kênh Đối tác (PARTNER) bào mòn lợi nhuận gộp
-- **Finding (Phát hiện):** Giữa Quý III và Quý IV/2025, tổng doanh thu toàn trung tâm tăng **+2.316.746.530 VNĐ (+1,98%)**, nhưng tổng lợi nhuận gộp lại giảm ngược chiều **-4.362.532.590 VNĐ (-8,23%)**, kéo biên lợi nhuận gộp toàn hệ thống rơi từ **45,21%** (Q3) xuống **40,69%** (Q4).
-- **Cause (Nguyên nhân):** Kênh `PARTNER` đẩy tỷ lệ giảm giá trung bình từ **6,79%** (Q3) lên **22,81%** (Q4) đi kèm tỷ lệ hủy/hoàn trả cao nhất hệ thống (**13,54%**), khiến doanh thu kênh `PARTNER` giảm **-8.928.048.437 VNĐ (-21,93%)** và lợi nhuận gộp bốc hơi **-8.176.842.217 VNĐ (-44,43%)**, xóa sạch mức tăng lợi nhuận gộp của `DIRECT` (`+2,02 tỷ VNĐ`) và `WEBSITE` (`+1,79 tỷ VNĐ`).
-- **Action (Hướng xử lý):** Dừng kế hoạch mở rộng ồ ạt kênh `PARTNER` theo cơ chế chiết khấu mở; thiết lập trần giảm giá `<= 15%` và chỉ chi trả hoa hồng đối tác trên các giao dịch đạt trạng thái `COMPLETED`.
-- **Impact (Tác động kỳ vọng):** Khôi phục biên lợi nhuận gộp kênh `PARTNER` từ `42,43%` về vùng chuẩn `>= 44,50%`, bảo vệ từ **4,0 đến 6,5 tỷ VNĐ** lợi nhuận gộp mỗi quý.
+#### 6.1.1. Insight 1: Nghịch lý Q3–Q4 do chiết khấu sâu kênh Đối tác (PARTNER)
+- **Finding (Phát hiện):** Trong Quý IV/2025, tổng doanh thu toàn hệ thống (30 cơ sở) tăng **+2.316.746.530 VNĐ (+1,98%)** lên `119,61 tỷ VNĐ`, nhưng tổng lợi nhuận gộp lại giảm ngược chiều **-4.362.532.590 VNĐ (-8,23%)**, kéo biên lợi nhuận gộp toàn trung tâm cả năm xuống **44,08%** (riêng Q4 rơi từ `45,21%` xuống `40,69%`).
+- **Cause (Nguyên nhân):** Kênh Đối tác (`PARTNER`) đẩy tỷ lệ giảm giá trung bình từ **6,79%** (Q3) lên **22,81%** (Q4) đi kèm tỷ lệ hủy/hoàn trả cao nhất hệ thống (**13,54%** so với Trực tiếp `10,89%`), khiến doanh thu Q4 kênh Đối tác sụt **-8.928.048.437 VNĐ (-21,93%)** và làm mất **-8.176.842.217 VNĐ** lợi nhuận gộp, xóa sạch đà tăng của `DIRECT` (`+5,84 tỷ VNĐ`) và `WEBSITE` (`+5,40 tỷ VNĐ`).
+- **Action (Hành động):** Áp trần chiết khấu kênh Đối tác tối đa **12% – 15%** gắn điều kiện hoàn tất khóa học (`COMPLETED`, thu hồi hoa hồng đối với các đơn hủy hoặc hoàn trả) thay vì khấu trừ thẳng trên học phí đầu vào.
+- **Impact (Tác động):** Kéo biên lợi nhuận gộp kênh Đối tác (**42,43%**) tiệm cận kênh tự chủ (**44,86%**), bảo vệ từ **4,0 đến 6,5 tỷ VNĐ** lợi nhuận gộp mỗi quý mà không làm giảm mức độ tham gia học tập.
 
-#### 6.1.2. Insight 2: Giảm giá học phí đầu vào không tạo ra động lực nâng cao tỷ lệ tham gia học tập
-- **Finding (Phát hiện):** Tỷ lệ tham gia học trung bình trên `39.754` giao dịch hoàn tất đứng ở mức **62,57%**, đi ngang ở mọi bậc ưu đãi từ nhóm không giảm giá `0%` (**62,2%**) đến nhóm giảm sâu trên `20%` (**63,1%**) với `Spearman rho = 0,006832` (`p = 0,1731`), đồng thời không khác biệt giữa ba kênh sau chuẩn hóa nhóm khóa (`62,43% – 62,78%`).
-- **Cause (Nguyên nhân):** Ưu đãi khấu trừ hết ngay thời điểm đóng tiền không tạo ràng buộc duy trì chuyên cần trong suốt khóa học; bên cạnh đó còn **11.412 giao dịch sạch** chưa có bản ghi theo dõi tương tác trong `events.csv` và nhiều đơn đăng ký theo lô lớn có mức chuyên cần thấp (như `D08-047932` đạt `36%`, `D08-007294` đạt `30%`).
-- **Action (Hướng xử lý):** Chuyển một phần ngân sách giảm giá trực tiếp đầu vào sang học bổng hoàn phí cuối khóa gắn với mốc chuyên cần và triển khai cảnh báo học vụ sớm khi tỷ lệ đi học dưới `50%`.
-- **Impact (Tác động kỳ vọng):** Đưa tỷ lệ tham gia bình quân tăng từ `62,57%` lên mốc **`>= 68,00%`** và giảm tỷ lệ hoàn trả học phí (`RETURNED`, hiện chiếm `4,96%`).
+#### 6.1.2. Insight 2: Giảm giá sâu không làm tăng mức độ chuyên cần của học viên
+- **Finding (Phát hiện):** Trên toàn bộ **39.754 đơn hoàn tất (`COMPLETED`)** năm 2025, mức tham gia trung bình đạt **62,57%**, đi ngang ở mọi bậc ưu đãi từ `0%` (**62,2%**) đến trên `20%` (**63,1%**) với hệ số `Spearman rho = 0,006832` (`p = 0,1731 > 0,05`) và duy trì đồng đều giữa cả ba kênh sau chuẩn hóa cơ cấu khóa học (`62,43% – 62,78%`).
+- **Cause (Nguyên nhân):** Giảm giá đầu vào chỉ tác động ở khâu chốt đăng ký nhưng không tạo động lực duy trì tương tác học tập trong suốt khóa học; ngoài ra còn **11.412 lượt đăng ký sạch** chưa phát sinh bản ghi nhật ký tương tác trong `events.csv`.
+- **Action (Hành động):** Chuyển một phần ngân sách giảm giá trực tiếp sang **hoàn 5% học phí khi đạt chuyên cần >= 80%** và kích hoạt cảnh báo sớm học vụ đối với học viên có tỷ lệ đi học dưới **50%**.
+- **Impact (Tác động):** Kỳ vọng nâng mức tham gia trung bình từ `62,57%` lên **`>= 70%`**, đồng thời giảm tỷ lệ hoàn trả học phí (`RETURNED`, hiện ở mức **2.239 giao dịch**).
 
-#### 6.1.3. Insight 3: Nhóm khóa Ngoại ngữ (LANGUAGE) và hợp đồng đoàn thể dẫn dắt tăng trưởng, bù đắp đà giảm của Tin học văn phòng (OFFICE)
-- **Finding (Phát hiện):** Trong Quý IV/2025, riêng nhóm khóa `LANGUAGE` tăng mạnh **+8.100.847.825 VNĐ (+27,57%)** – gấp `3,5 lần` mức tăng ròng toàn trung tâm, kết hợp với `248` đơn hàng quy mô lớn giữ AOV đạt `11,72 triệu VNĐ`; ngược lại nhóm khóa `OFFICE` sụt giảm **-3.119.717.447 VNĐ (-10,88%)**, vùng `TRUNG` giảm `-1,20 tỷ VNĐ` và phân khúc học viên mới `NEW` giảm `-702,69 triệu VNĐ`.
-- **Cause (Nguyên nhân):** Nhu cầu đào tạo Ngoại ngữ và hợp đồng đào tạo nhân sự cuối năm tăng mạnh trên hai kênh chủ động `DIRECT` và `WEBSITE`, trong khi chương trình `OFFICE` truyền thống giảm sức hút dù đã tăng chiết khấu bình quân từ `6,97%` lên `11,94%`.
-- **Action (Hướng xử lý):** Dồn nguồn lực tư vấn `DIRECT`/`WEBSITE` khai thác gói đào tạo đoàn thể `LANGUAGE`, đồng thời tái cấu trúc nội dung các khóa `OFFICE` theo hướng phân tích dữ liệu văn phòng và tự động hóa công việc.
-- **Impact (Tác động kỳ vọng):** Lấp đầy khoảng hụt **3,57% (17,24 tỷ VNĐ)** so với kế hoạch năm để đưa tỷ lệ hoàn thành chỉ tiêu toàn hệ thống vượt mốc **100%**.
+#### 6.1.3. Insight 3: Ngoại ngữ (LANGUAGE) và đơn đoàn thể dẫn dắt tăng trưởng, bù đắp suy giảm Tin học văn phòng (OFFICE)
+- **Finding (Phát hiện):** Nhóm khóa Ngoại ngữ (`LANGUAGE`) tăng **+8.100.847.825 VNĐ (+27,57%)** trong Q4 (chiếm `349,7%` mức tăng ròng toàn hệ thống) cùng **248 đơn đoàn thể quy mô lớn** (đỉnh `D08-047932` đạt `721,5 triệu VNĐ`, `210` học viên) kéo AOV lên **11,72 triệu VNĐ**; ngược lại Tin học văn phòng (`OFFICE`) giảm **-3.119.717.447 VNĐ (-10,88%)**.
+- **Cause (Nguyên nhân):** Nhu cầu đào tạo Ngoại ngữ và hợp đồng đào tạo theo lô doanh nghiệp (`8 – 210` học viên) tăng mạnh cuối năm, trong khi danh mục Tin học cơ bản bão hòa dù vẫn gánh mức giảm giá trung bình Q4 tới **11,94%**.
+- **Action (Hành động):** Dồn chỉ tiêu và lịch khai giảng Q1 cho nhóm Ngoại ngữ, ra mắt **combo kỹ năng số ứng dụng AI** thay thế Tin học cơ bản, đồng thời lập luồng bán hàng B2B chuyên biệt cho đơn đăng ký **`>= 10` học viên**.
+- **Impact (Tác động):** Đưa tỷ lệ hoàn thành chỉ tiêu toàn hệ thống từ **96,43%** vượt mốc **`>= 100%`** (thu hẹp khoảng hụt **17,24 tỷ VNĐ** so với kế hoạch năm).
 
 ### 6.2. Hai hành động khuyến nghị nhằm điều chỉnh tư vấn tuyển sinh và hỗ trợ học viên
 
-**Bảng 6.1: Kế hoạch triển khai chi tiết 2 hành động điều chỉnh tư vấn tuyển sinh và hỗ trợ học viên**
+**Bảng 6.1: Kế hoạch triển khai chi tiết 2 hành động quản trị (đồng bộ 100% với Web Agent và Slide thuyết trình)**
 
-| Tiêu chí đặc tả | Hành động 1: Điều chỉnh chính sách Tư vấn Tuyển sinh & Kênh Đối tác | Hành động 2: Tăng cường Hỗ trợ Học viên & Học bổng Chuyên cần |
+| Cấu phần triển khai | Hành động 01: Tái cấu trúc chiết khấu & đối soát dữ liệu đầu vào kênh Đối tác | Hành động 02: Tối ưu danh mục khóa học Q1 & chăm sóc chuyên cần học viên |
 |---|---|---|
-| **Đối tượng áp dụng** | Bộ phận Tư vấn Tuyển sinh, Phòng Phát triển Đối tác (`PARTNER`) tại 30 cơ sở (trọng tâm vùng `TRUNG` và cơ sở `U024`) và Đội Tư vấn Khách hàng Doanh nghiệp (B2B). | Phòng Đào tạo – Công tác Học viên tại 30 cơ sở, đội ngũ trợ giảng và toàn bộ học viên đang theo học (ưu tiên các lớp hợp đồng đoàn thể và `11.412` lượt khuyết nhật ký). |
-| **Cách thực hiện cụ thể** | 1. Khóa trần `discount_rate <= 15%` trên kênh `PARTNER`; mức ưu đãi `> 15%` chỉ duyệt cho hợp đồng đoàn thể `quantity >= 10` đảm bảo biên lãi gộp `>= 44%`.<br>2. Tái phân bổ chỉ tiêu tư vấn sang kênh `DIRECT` và `WEBSITE` cho nhóm khóa mũi nhọn `LANGUAGE` và gói nâng cấp `OFFICE`.<br>3. Bật kiểm tra bắt buộc mã khóa học, mã cơ sở, lịch ngày và miền `[0, 1]` ngay trên biểu mẫu nhập liệu nguồn A/B để chặn `2.880` lỗi cách ly. | 1. Đồng bộ bắt buộc nhật ký điểm danh hàng tuần vào `events.csv` cho mọi lớp đang vận hành.<br>2. Kích hoạt cảnh báo học vụ tự động khi `attendance_pct` tích lũy dưới `50%`: trợ giảng liên hệ trong 48 giờ để bố trí lịch học bù/phụ đạo.<br>3. Chuyển `3% – 5%` ngân sách giảm giá đầu vào sang quỹ hoàn học phí cuối khóa cho học viên `COMPLETED` đạt `attendance_pct >= 80%`. |
-| **KPI theo dõi định kỳ** | - Biên lợi nhuận gộp kênh `PARTNER` đạt **`>= 44,50%`** (từ mức `42,43%`).<br>- Tỷ lệ hủy/hoàn trả kênh `PARTNER` giảm xuống **`<= 11,00%`** (từ mức `13,54%`).<br>- Tỷ lệ hoàn thành chỉ tiêu doanh thu đạt **`>= 100%`**; tỷ lệ dòng cách ly đầu vào **`< 1,0%`**. | - Tỷ lệ tham gia học trung bình (`MEAN(attendance_pct)`) tăng từ `62,57%` lên **`>= 68,00%`** sau 1 quý.<br>- Tỷ lệ giao dịch hoàn trả (`RETURNED`) giảm từ `4,96%` xuống **`<= 3,50%`**.<br>- Tỷ lệ giao dịch `COMPLETED` có nhật ký sự kiện đạt **`>= 95,0%`**. |
-| **Giới hạn & Rủi ro kiểm soát** | Dữ liệu hiện mới phản ánh **lợi nhuận gộp** (chưa trừ định phí thuê mặt bằng, lương cơ hữu và chi phí quảng cáo từng kênh). Việc siết chiết khấu có thể làm giảm lượng hồ sơ đối tác ngắn hạn trong 2–4 tuần đầu nên cần thí điểm trước tại vùng `TRUNG`. | `attendance_pct` và `event_score` (`1–5`) chỉ đo mức độ hiện diện/tương tác, **không đo chất lượng giảng dạy hay điểm thi cuối khóa**. Không dùng chỉ số này làm thước đo duy nhất đánh giá giảng viên; cần bổ sung dữ liệu điểm thi ở giai đoạn sau. |
+| **1. Đối tượng & Phạm vi** | Phòng Kinh doanh Đối tác (kênh `PARTNER` tại 30 cơ sở, ưu tiên cơ sở giảm sâu `U024` và vùng `TRUNG`) & Bộ phận Quản trị Dữ liệu. | Ban Đào tạo & Phòng Tuyển sinh B2B/Website đối với nhóm khóa Ngoại ngữ (`LANGUAGE`), Tin học văn phòng (`OFFICE`) và tập học viên mới (`NEW`, giảm `-702,7 triệu VNĐ` ở Q4). |
+| **2. Cơ chế triển khai cụ thể** | Áp trần giảm giá `discount_rate <= 15%` cho kênh Đối tác trên hệ thống ghi danh; khóa ràng buộc khóa ngoại (`course_id`, `campus_id`), kiểm tra lịch ngày hợp lệ và miền `[0, 1]` ngay tại biểu mẫu nguồn A/B để triệt tiêu `2.880` dòng lỗi cách ly (`5,94%`). | Mở gói đoàn thể bậc thang minh bạch cho Ngoại ngữ/Thiết kế; nâng cấp giáo trình Tin học tích hợp tự động hóa dữ liệu; đồng bộ tự động nhật ký điểm danh vào `events.csv` hàng tuần, nhắc lịch học viên có chuyên cần `< 60%` kết hợp hoàn `5%` học phí khi đạt `>= 80%`. |
+| **3. KPI theo dõi nghiệm thu** | - Biên lợi nhuận gộp kênh Đối tác đạt **`>= 44,5%`**.<br>- Tỷ lệ hủy/hoàn trả kênh Đối tác giảm xuống **`<= 11%`**.<br>- Tỷ lệ dòng cách ly đầu vào giảm xuống **`< 1,0%`**. | - Hoàn thành chỉ tiêu doanh thu tháng đạt **`>= 100%`**.<br>- Doanh thu nhóm Tin học văn phòng phục hồi **`>= +5%/quý`**.<br>- Tỷ lệ tham gia học trung bình (`COMPLETED`) đạt **`>= 68%`**. |
+| **4. Giới hạn & Rào chắn rủi ro** | Dữ liệu hiện tại chưa gồm chi phí cố định và hoa hồng ngoài hóa đơn. Cần **thử nghiệm A/B tại 5 cơ sở trong 1 tháng** trước khi nhân rộng toàn hệ thống để tránh sụt giảm tuyển sinh ngắn hạn từ đối tác. | Điểm tương tác `event_score` (`1–5`) và mức tham gia chỉ là nhật ký điểm danh mã hóa, **không thay thế điểm thi hay chất lượng giảng dạy**; tuyệt đối không tự động đánh trượt học viên chỉ dựa theo lượt tương tác (`event_count`). |
 
 ### 6.3. Kết luận chung
 
