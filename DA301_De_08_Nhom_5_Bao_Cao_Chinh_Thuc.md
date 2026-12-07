@@ -310,24 +310,26 @@ Trước khi so sánh hai quý cuối năm, Skill 4 xác minh phạm vi hoạt �
 
 | Chiều | Thành phần phân tích | DT Quý III (VNĐ) | DT Quý IV (VNĐ) | Chênh lệch DT (VNĐ) | Chênh lệch LN (VNĐ) |
 | --- | --- | --- | --- | --- | --- |
-| 1. Kênh | DIRECT (Trực tiếp +14,96%) | 39.065.884.169 | 44.910.575.974 | +5.844.691.805 | +2.021.391.415 |
-| 1. Kênh | WEBSITE (Trực tuyến +14,40%) | 37.503.277.072 | 42.903.380.234 | +5.400.103.162 | +1.792.918.212 |
+| 1. Kênh | DIRECT (Trực tiếp +14,96%) | 39.065.884.169 | 44.910.575.974 | +5.844.691.805 | +2.021.300.145 |
+| 1. Kênh | WEBSITE (Trực tuyến +14,40%) | 37.503.277.072 | 42.903.380.234 | +5.400.103.162 | +1.793.009.482 |
 | 1. Kênh | PARTNER (-21,93%, CK 22,81%) | 40.719.237.099 | 31.791.188.662 | -8.928.048.437 | -8.176.842.217 |
-| 2. Khóa | LANGUAGE (+27,57%, 349,7% ròng) | 29.382.206.336 | 37.483.054.161 | +8.100.847.825 | +2.230.692.125 |
-| 2. Khóa | BUSINESS (Kinh doanh -2,67%) | 28.527.656.010 | 27.766.734.337 | -760.921.673 | -1.724.118.423 |
-| 2. Khóa | DESIGN (Thiết kế -6,20%) | 30.695.892.943 | 28.792.430.768 | -1.903.462.175 | -2.257.883.175 |
-| 2. Khóa | OFFICE (-10,88%, CK 11,94%) | 28.682.643.051 | 25.562.925.604 | -3.119.717.447 | -2.611.223.117 |
-| 3. Vùng | Miền Nam (NAM +7,60%) | 39.093.268.257 | 42.063.933.997 | +2.970.665.740 | -412.108.330 |
-| 3. Vùng | Miền Bắc (BAC +1,41%) | 38.807.552.008 | 39.355.332.037 | +547.780.029 | -1.564.882.190 |
-| 3. Vùng | Miền Trung (TRUNG -3,05%) | 39.387.578.075 | 38.185.878.836 | -1.201.699.239 | -2.385.542.070 |
-| 4. Nhóm | REGULAR (Học viên quen +4,36%) | 39.242.192.456 | 40.951.712.283 | +1.709.519.827 | -918.404.113 |
-| 4. Nhóm | PRIORITY (Đoàn thể +3,36%) | 39.005.184.712 | 40.315.096.812 | +1.309.912.100 | -1.198.512.080 |
-| 4. Nhóm | NEW (Học viên mới -1,80%) | 39.041.021.172 | 38.338.335.775 | -702.685.397 | -2.245.616.397 |
-| 5. Cơ sở | Top tăng: U014 (+1,23 tỷ), U028 | — | — | 18 cơ sở tăng dương | Vùng Nam dẫn dắt |
-| 5. Cơ sở | Top giảm: U024 (-862,9 tr), U011 | — | — | 12 cơ sở suy giảm | Tập trung vùng Trung |
+| 2. Khóa | LANGUAGE (+27,57%, 349,7% ròng) | 29.382.206.336 | 37.483.054.161 | +8.100.847.825 | +1.930.876.105 |
+| 2. Khóa | BUSINESS (Kinh doanh -2,67%) | 28.527.656.010 | 27.766.734.337 | -760.921.673 | -1.555.601.573 |
+| 2. Khóa | DESIGN (Thiết kế -6,20%) | 30.695.892.943 | 28.792.430.768 | -1.903.462.175 | -2.153.778.075 |
+| 2. Khóa | OFFICE (-10,88%, CK 11,94%) | 28.682.643.051 | 25.562.925.604 | -3.119.717.447 | -2.584.029.047 |
+| 3. Vùng | Miền Nam (NAM +7,82%) | 37.982.332.319 | 40.952.998.059 | +2.970.665.740 | -1.578.351.540 |
+| 3. Vùng | Miền Bắc (BAC +1,39%) | 39.340.279.758 | 39.888.059.787 | +547.780.029 | -1.123.346.151 |
+| 3. Vùng | Miền Trung (TRUNG -3,01%) | 39.965.786.263 | 38.764.087.024 | -1.201.699.239 | -1.660.834.899 |
+| 4. Nhóm | REGULAR (Học viên quen +4,38%) | 39.037.766.048 | 40.747.285.875 | +1.709.519.827 | -982.015.613 |
+| 4. Nhóm | PRIORITY (Đoàn thể +3,44%) | 38.032.142.108 | 39.342.054.208 | +1.309.912.100 | -1.208.993.620 |
+| 4. Nhóm | NEW (Học viên mới -1,75%) | 40.218.490.184 | 39.515.804.787 | -702.685.397 | -2.171.523.357 |
+| 5. Cơ sở | Top tăng 1: U014 (NAM, +36,09%) | 3.396.680.089 | 4.622.701.690 | +1.226.021.601 | +195.578.361 |
+| 5. Cơ sở | Top tăng 2: U017 (NAM, +18,46%) | 3.881.032.282 | 4.597.336.554 | +716.304.272 | +30.662.312 |
+| 5. Cơ sở | Top giảm 1: U024 (BAC, -18,95%) | 4.554.738.208 | 3.691.810.431 | -862.927.777 | -480.177.877 |
+| 5. Cơ sở | Top giảm 2: U018 (BAC, -16,32%) | 4.345.893.355 | 3.636.640.768 | -709.252.587 | -388.319.787 |
 | Đối soát | Tổng 1 chiều (30 cơ sở, +1,98%) | 117.288.398.340 | 119.605.144.870 | +2.316.746.530 | -4.362.532.590 |
 
-Kết quả phân rã 5 chiều làm sáng tỏ toàn bộ bức tranh vận hành cuối năm: Hai kênh tự chủ Trực tiếp (+5,84 tỷ VNĐ) và Website (+5,40 tỷ VNĐ) cùng nhóm khóa Ngoại ngữ (+8,10 tỷ VNĐ, tương đương 349,7% mức tăng ròng) và các cơ sở phía Nam như U014 (+1,23 tỷ VNĐ), U028 (+1,18 tỷ VNĐ) đã tăng trưởng rất tích cực. Tuy nhiên, kênh Đối tác lại đẩy mức giảm giá trung bình từ 6,79% ở Quý III vọt lên 22,81% ở Quý IV nhưng sản lượng không bù đắp nổi phần học phí cắt giảm, gây sụt giảm -8,93 tỷ VNĐ doanh thu và cuốn trôi -8,18 tỷ VNĐ lợi nhuận gộp. Cùng lúc đó, nhóm Tin học văn phòng giảm -3,12 tỷ VNĐ (-10,88%) dù vẫn giảm giá trung bình tới 11,94%, còn cơ sở U024 tại miền Trung là điểm nóng suy giảm sâu nhất (-862,93 triệu VNĐ).
+Kết quả phân rã 5 chiều làm sáng tỏ toàn bộ bức tranh vận hành cuối năm: Hai kênh tự chủ Trực tiếp (+5,84 tỷ VNĐ) và Website (+5,40 tỷ VNĐ) cùng nhóm khóa Ngoại ngữ (+8,10 tỷ VNĐ, tương đương 349,7% mức tăng ròng) và hai cơ sở miền Nam dẫn đầu là U014 (+1,23 tỷ VNĐ) và U017 (+716,3 triệu VNĐ) đã tăng trưởng rất tích cực; tổng cộng 18/30 cơ sở tăng doanh thu và 12/30 cơ sở suy giảm. Tuy nhiên, kênh Đối tác lại đẩy mức giảm giá trung bình từ 6,79% ở Quý III vọt lên 22,81% ở Quý IV nhưng sản lượng không bù đắp nổi phần học phí cắt giảm, gây sụt giảm -8,93 tỷ VNĐ doanh thu và cuốn trôi -8,18 tỷ VNĐ lợi nhuận gộp. Cùng lúc đó, nhóm Tin học văn phòng giảm -3,12 tỷ VNĐ (-10,88%) dù vẫn giảm giá trung bình tới 11,94%, còn cơ sở U024 tại miền Bắc (BAC) là điểm nóng suy giảm sâu nhất (-862,9 triệu VNĐ), tiếp theo là U018 cũng thuộc miền Bắc (-709,3 triệu VNĐ).
 
 
 ### 4.4. Kiểm soát cơ cấu khóa học theo kênh và kiểm định 2 giả thuyết
@@ -339,9 +341,9 @@ Kết quả phân rã 5 chiều làm sáng tỏ toàn bộ bức tranh vận hà
 
 | Kênh tuyển sinh | Doanh thu năm (VNĐ) | Biên LN gộp | Tỷ lệ hủy & trả | Chuyên cần TB thô | Chuyên cần chuẩn hóa |
 | --- | --- | --- | --- | --- | --- |
-| DIRECT (Trực tiếp) | 161.108.932.415 | 44,86% | 10,89% | 62,78% | 62,78% |
-| WEBSITE (Trực tuyến) | 155.772.418.902 | 44,86% | 11,26% | 62,52% | 62,52% |
-| PARTNER (Đối tác) | 148.839.499.656 | 42,43% | 13,54% | 62,43% | 62,43% |
+| DIRECT (Trực tiếp) | 161.113.791.948 | 44,86% | 10,89% | 62,78% | 62,78% |
+| WEBSITE (Trực tuyến) | 155.771.075.856 | 44,86% | 11,22% | 62,52% | 62,52% |
+| PARTNER (Đối tác) | 148.835.983.169 | 42,43% | 13,54% | 62,43% | 62,43% |
 | Toàn hệ thống (30 cơ sở) | 465.720.850.973 | 44,08% | 11,89% | 62,57% | Kruskal-Wallis p = 0,4018 |
 
 Từ bảng chéo kiểm soát cơ cấu khóa học và các phép kiểm định phi tham số, báo cáo đưa ra kết luận chính thức cho 2 giả thuyết:
@@ -420,7 +422,7 @@ Trong thực nghiệm nạp bổ sung tệp replay_batch.csv (gồm 1.000 giao d
 
 #### 5.3.1. Hành động 01: Tái cấu trúc chiết khấu và chuẩn hóa kiểm soát dữ liệu đầu vào kênh Đối tác
 
-- Đối tượng và phạm vi áp dụng: Phòng Kinh doanh Đối tác quản lý kênh PARTNER trên 30 cơ sở (ưu tiên kiểm soát trọng điểm cơ sở U024 và khu vực miền Trung) phối hợp cùng Bộ phận Quản trị Dữ liệu.
+- Đối tượng và phạm vi áp dụng: Phòng Kinh doanh Đối tác quản lý kênh PARTNER trên 30 cơ sở (ưu tiên kiểm soát trọng điểm hai cơ sở U024 và U018 thuộc miền Bắc) phối hợp cùng Bộ phận Quản trị Dữ liệu.
 
 - Cơ chế triển khai cụ thể: Thiết lập trần giảm giá tự động discount_rate <= 15% trên phần mềm ghi danh đối tác; gắn điều kiện đối soát hoa hồng sau khi khóa học hoàn tất; đồng thời khóa cứng ràng buộc mã khóa học, mã cơ sở, lịch ngày hợp lệ và miền [0, 1] ngay tại biểu mẫu nhập liệu nguồn A/B nhằm triệt tiêu tận gốc 2.880 dòng lỗi cách ly (5,94%).
 
